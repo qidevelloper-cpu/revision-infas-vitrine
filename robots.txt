@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qidevelloper-cpu.github.io/revision-infas-vitrine/sitemap.xml
+Sitemap: https://revision-infas-vitrine.vercel.app/sitemap.xml

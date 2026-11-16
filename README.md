@@ -5,6 +5,6 @@ Les boutons « Ouvrir Révision INFAS » mènent à l'appli : https://qidevellop
 
 ## Modifier les liens (WhatsApp, groupe, chaîne, date du D.E…)
 Ouvre le fichier **`config.js`**, touche ✏️, change le texte entre guillemets, puis « Commit changes ».
-GitHub Pages remet le site à jour tout seul en une à deux minutes.
+Vercel remet le site à jour tout seul en moins d'une minute.
 
 Créé par Daniel Noufe · INFAS
