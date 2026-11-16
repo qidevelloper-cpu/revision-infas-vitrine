@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Révision INFAS — L'appli de révision du D.E infirmier et sage-femme</title>
+<meta name="description" content="Révise ton D.E infirmier ou sage-femme : plus de 23 000 questions corrigées et expliquées, résumés, flashcards et programme de révision pour les étudiants IDE et SF de l'INFAS, de la L1 à la L3. Gratuit pour commencer.">
+<meta name="keywords" content="révision INFAS, D.E infirmier, D.E sage-femme, IDE, SF, quiz infirmier, Côte d'Ivoire, examen blanc, correction nationale">
+<meta name="author" content="Daniel Noufe">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://revision-infas-vitrine.pages.dev/">
+<meta name="theme-color" content="#0B3D2E">
+<link rel="icon" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<!-- Aperçu au partage (WhatsApp, Facebook…) — remplacer l'adresse si la vitrine est publiée ailleurs -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Révision INFAS — Tu vas l'avoir, ton D.E 💪">
+<meta property="og:description" content="23 000+ questions corrigées et expliquées, résumés, flashcards et programme de révision. IDE · SF · IADE, de la L1 à la L3.">
+<meta property="og:url" content="https://revision-infas-vitrine.pages.dev/">
+<meta property="og:image" content="https://revision-infas-vitrine.pages.dev/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"Révision INFAS","url":"https://revision-infas-vitrine.pages.dev/","inLanguage":"fr"},
+ {"@type":"WebApplication","name":"Révision INFAS","url":"https://qidevelloper-cpu.github.io/daniel-noufe-revision-infas/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, navigateur web","inLanguage":"fr","author":{"@type":"Person","name":"Daniel Noufe"},"description":"Application de révision du D.E pour les étudiants infirmiers et sages-femmes de l'INFAS : quiz corrigés et expliqués, résumés, flashcards et programme de révision.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"L'appli est-elle vraiment gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui, tu peux t'inscrire et réviser gratuitement. Des options Premium existent pour débloquer tous les sujets et toutes les explications."}},
+  {"@type":"Question","name":"Pour quelles filières est l'appli ?","acceptedAnswer":{"@type":"Answer","text":"Pour les étudiants infirmiers (IDE) et sages-femmes (SF), de la Licence 1 à la Licence 3."}},
+  {"@type":"Question","name":"Comment installer l'appli ?","acceptedAnswer":{"@type":"Answer","text":"Ouvre l'appli dans Chrome (Android) ou Safari (iPhone), puis choisis Ajouter à l'écran d'accueil."}}
+ ]}
+]}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --vert-nuit:#072A20;
+  --vert:#0B3D2E;
+  --vert-2:#11573F;
+  --turq:#2BB39A;
+  --menthe:#DDF3EC;
+  --or:#F4B63F;
+  --or-fonce:#D99A1E;
+  --bleu:#2563EB;
+  --creme:#F6F3EC;
+  --carte:#FFFFFF;
+  --encre:#13221D;
+  --doux:#5A6B65;
+  --ligne:#E3DED2;
+  --ombre:0 18px 50px -20px rgba(7,42,32,.35);
+  --r:22px;
+  --font:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --creme:#0C1513;
+    --carte:#14211D;
+    --encre:#EEF3F1;
+    --doux:#A3B3AD;
+    --ligne:#22332E;
+    --menthe:#143A30;
+    --ombre:0 18px 50px -20px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--creme);color:var(--encre);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:84px 0}
+.sur-titre{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-2)}
+@media (prefers-color-scheme:dark){.sur-titre{color:var(--turq)}}
+h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:10px 0 14px}
+.intro{color:var(--doux);font-size:1.08rem;max-width:620px}
+.centre{text-align:center}.centre .intro{margin-inline:auto}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;border-radius:999px;padding:16px 28px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn-or{background:linear-gradient(180deg,#FFCB5C,var(--or));color:#2B1B00;box-shadow:0 10px 30px -8px rgba(244,182,63,.75),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn-or:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(244,182,63,.9),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn-or:active{transform:translateY(1px)}
+.btn-respire{animation:respire 2.8s ease-in-out infinite}
+@keyframes respire{0%,100%{box-shadow:0 10px 30px -8px rgba(244,182,63,.75),0 0 0 0 rgba(244,182,63,.45),inset 0 -3px 0 rgba(0,0,0,.12)}50%{box-shadow:0 10px 30px -8px rgba(244,182,63,.75),0 0 0 12px rgba(244,182,63,0),inset 0 -3px 0 rgba(0,0,0,.12)}}
+.btn-clair{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-clair:hover{background:rgba(255,255,255,.18)}
+.btn .fl{transition:transform .2s}.btn:hover .fl{transform:translateX(4px)}
+
+/* ---------- Barre du haut ---------- */
+.barre{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:14px 0}
+.barre.collee{background:rgba(7,42,32,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.18);padding:8px 0}
+.barre .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:1.1rem}
+.marque img{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.barre .btn{padding:10px 18px;font-size:.92rem}
+
+/* ---------- En-tête ---------- */
+.hero{position:relative;padding:118px 0 70px;color:#fff;background:
+  radial-gradient(900px 500px at 85% 10%,rgba(43,179,154,.35),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(244,182,63,.18),transparent 60%),
+  linear-gradient(160deg,var(--vert-nuit),var(--vert) 45%,var(--vert-2));overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M54 20h12v14h14v12H66v14H54V46H40V34h14z' fill='%23ffffff' fill-opacity='.035'/%3E%3C/svg%3E");pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.signature{display:inline-block;font-weight:800;font-size:clamp(1.05rem,2.6vw,1.3rem);padding:10px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);margin-bottom:22px}
+.signature b{color:#FFD27A}
+.hero h1{font-size:clamp(2.4rem,7vw,4.3rem);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+.hero h1 .or{background:linear-gradient(90deg,#FFD27A,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sous{font-size:clamp(1.05rem,2.4vw,1.25rem);color:rgba(255,255,255,.85);margin:18px 0 28px;max-width:540px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.confiance{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:rgba(255,255,255,.8);font-size:.95rem;font-weight:500}
+.confiance span{display:inline-flex;align-items:center;gap:6px}
+.compte{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-weight:600;font-size:.95rem}
+.compte .j{background:var(--or);color:#2B1B00;font-weight:900;border-radius:999px;padding:4px 12px}
+
+/* ---------- Téléphone ---------- */
+.tel{position:relative;width:min(300px,78vw);aspect-ratio:9/19.2;margin-inline:auto;border-radius:44px;padding:11px;background:linear-gradient(145deg,#2a2f2e,#0b0d0d);box-shadow:0 40px 80px -30px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.08)}
+.tel::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #1d2221;z-index:3}
+.tel .ecran{padding-top:26px;background:#EAF1FB}
+.tel .ecran{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;position:relative}
+.tel .ecran img{width:100%;height:auto}
+.hero .tel{transform:rotate(3deg);animation:flotte 6s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-10px)}}
+.puce{position:absolute;z-index:4;background:#fff;color:var(--encre);border-radius:16px;padding:10px 14px;font-weight:700;font-size:.9rem;box-shadow:0 14px 34px -10px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.puce small{display:block;font-weight:500;color:#5A6B65;font-size:.75rem}
+.p1{left:-34px;top:22%;animation:flotte2 5s ease-in-out infinite}
+.p2{right:-30px;top:52%;animation:flotte2 5.5s ease-in-out infinite .8s}
+.p3{left:-14px;bottom:9%;animation:flotte2 6s ease-in-out infinite 1.4s}
+@keyframes flotte2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- Chiffres ---------- */
+.chiffres{margin-top:-38px;position:relative;z-index:5;padding:0}
+.chiffres .grille{display:grid;grid-template-columns:repeat(4,1fr);background:var(--carte);border-radius:var(--r);box-shadow:var(--ombre);border:1px solid var(--ligne);overflow:hidden}
+.chiffre{padding:26px 16px;text-align:center;border-right:1px solid var(--ligne)}
+.chiffre:last-child{border-right:0}
+.chiffre b{display:block;font-size:clamp(1.7rem,4.4vw,2.4rem);font-weight:900;letter-spacing:-.02em;color:var(--vert-2);line-height:1.1}
+@media (prefers-color-scheme:dark){.chiffre b{color:var(--or)}}
+.chiffre span{color:var(--doux);font-weight:500;font-size:.95rem}
+
+/* ---------- Atouts ---------- */
+.grille-atouts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.atout{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:26px;transition:transform .25s,box-shadow .25s}
+.atout:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
+.atout .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:var(--menthe);margin-bottom:16px}
+.atout h3{font-size:1.18rem;font-weight:800;margin-bottom:6px}
+.atout p{color:var(--doux)}
+
+/* ---------- Correction expliquée ---------- */
+.demo{background:linear-gradient(180deg,transparent,var(--menthe) 30%,transparent)}
+.demo .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.defile img{animation:defile 22s ease-in-out infinite}
+@keyframes defile{0%,8%{transform:translateY(0)}45%,55%{transform:translateY(calc(-100% + var(--h,560px)))}92%,100%{transform:translateY(0)}}
+.blocs{display:grid;gap:12px;margin-top:26px}
+.bloc{display:flex;gap:14px;align-items:flex-start;background:var(--carte);border:1px solid var(--ligne);border-radius:18px;padding:16px 18px}
+.bloc .e{font-size:1.4rem;line-height:1}
+.bloc b{display:block;font-weight:800}
+.bloc span{color:var(--doux);font-size:.97rem}
+
+/* ---------- Matières ---------- */
+.rubriques{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.rub{display:inline-flex;align-items:center;gap:8px;background:var(--carte);border:1px solid var(--ligne);border-radius:999px;padding:10px 18px;font-weight:700}
+.rub{text-align:left}.rub em{font-style:normal;font-weight:600;color:var(--doux);font-size:.85rem}
+.filieres{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.fil{background:var(--vert);color:#fff;border-radius:14px;padding:10px 18px;font-weight:700}
+.fil small{opacity:.75;font-weight:500}
+
+/* ---------- Étapes ---------- */
+.etapes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;counter-reset:e}
+.etape{position:relative;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:30px 24px 24px}
+.etape::before{counter-increment:e;content:counter(e);position:absolute;top:-18px;left:24px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--or);color:#2B1B00;box-shadow:0 8px 20px -6px rgba(244,182,63,.8)}
+.etape h3{font-size:1.15rem;font-weight:800;margin:6px 0}
+.etape p{color:var(--doux)}
+
+/* ---------- Programme ---------- */
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.duree{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:26px;text-align:center}
+.duree.vedette{border:2px solid var(--vert-2);position:relative;box-shadow:var(--ombre)}
+.duree.vedette::after{content:"Le plus choisi";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--vert-2);color:#fff;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px}
+.duree b{display:block;font-size:2rem;font-weight:900;color:var(--vert-2)}
+@media (prefers-color-scheme:dark){.duree b{color:var(--turq)}}
+.duree strong{display:block;font-size:1.05rem;margin:2px 0 6px}
+.duree p{color:var(--doux);font-size:.95rem}
+
+/* ---------- Offres ---------- */
+.offres{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px;max-width:880px;margin-inline:auto}
+.offre{border-radius:var(--r);padding:30px;background:var(--carte);border:1px solid var(--ligne)}
+.offre.premium{background:linear-gradient(160deg,var(--vert-nuit),var(--vert-2));color:#fff;border:0;position:relative;overflow:hidden}
+.offre.premium::before{content:"👑";position:absolute;right:-6px;top:-14px;font-size:6rem;opacity:.12;transform:rotate(14deg)}
+.offre h3{font-size:1.5rem;font-weight:900}
+.offre .tag{display:inline-block;margin:6px 0 18px;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:999px;background:var(--menthe);color:var(--vert-2)}
+.offre.premium .tag{background:rgba(244,182,63,.2);color:#FFD27A}
+.offre ul{list-style:none;display:grid;gap:10px}
+.offre li{display:flex;gap:10px}
+.offre li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;background:var(--menthe);color:var(--vert-2);margin-top:2px}
+.offre.premium li::before{background:var(--or);color:#2B1B00}
+.paiement{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center;font-size:.9rem;color:rgba(255,255,255,.8)}
+.mm{font-weight:800;border-radius:10px;padding:6px 12px;font-size:.9rem}
+.mm.om{background:#FF7900;color:#000}
+.mm.wv{background:#1DC4FF;color:#06243A}
+
+/* ---------- Installation ---------- */
+.install{background:var(--carte);border:1px solid var(--ligne);border-radius:28px;padding:36px;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.onglets{grid-column:1/-1;display:flex;gap:8px;background:var(--creme);padding:6px;border-radius:999px;width:max-content;max-width:100%}
+.onglet{font:inherit;font-weight:700;border:0;background:transparent;color:var(--doux);padding:10px 20px;border-radius:999px;cursor:pointer}
+.onglet[aria-selected=true]{background:var(--vert);color:#fff}
+.panneau{grid-column:1/-1;display:none}
+.panneau.actif{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pas{background:var(--creme);border-radius:18px;padding:20px}
+.pas .n{font-weight:900;color:var(--vert-2);font-size:.85rem;letter-spacing:.05em}
+@media (prefers-color-scheme:dark){.pas .n{color:var(--turq)}}
+.pas b{display:block;font-size:1.05rem;margin:4px 0}
+.pas p{color:var(--doux);font-size:.95rem}
+.kbd{display:inline-block;background:var(--carte);border:1px solid var(--ligne);border-radius:8px;padding:0 8px;font-weight:700}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:780px;margin:36px auto 0;display:grid;gap:12px}
+.faq details{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;padding:0 22px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:var(--ombre)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:1.05rem;padding:20px 30px 20px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:500;color:var(--vert-2);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{color:var(--doux);padding-bottom:20px}
+
+/* ---------- Appel final ---------- */
+.final{padding:0 0 90px}
+.final .boite{border-radius:32px;padding:60px 30px;text-align:center;color:#fff;background:
+  radial-gradient(600px 300px at 50% 0%,rgba(244,182,63,.25),transparent 70%),
+  linear-gradient(160deg,var(--vert-nuit),var(--vert-2));position:relative;overflow:hidden}
+.final h2{color:#fff}
+.final p{color:rgba(255,255,255,.85);max-width:560px;margin:0 auto 28px;font-size:1.1rem}
+.final .logo-final{width:84px;height:84px;border-radius:22px;margin:0 auto 18px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+
+/* ---------- Pied de page ---------- */
+footer{border-top:1px solid var(--ligne);padding:34px 0 120px;text-align:center;color:var(--doux)}
+footer .sig{font-size:1.15rem;font-weight:800;color:var(--encre);margin-bottom:8px}
+footer .sig b{color:var(--bleu)}
+@media (prefers-color-scheme:dark){footer .sig b{color:#7AA7FF}}
+footer a{color:var(--doux)}
+
+/* ---------- Barre fixe mobile ---------- */
+.barre-mobile{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;transform:translateY(140%);transition:transform .35s}
+.barre-mobile.visible{transform:none}
+.barre-mobile .btn{width:100%;padding:16px}
+
+/* ---------- Apparition au défilement ---------- */
+.apparait{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.apparait.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .apparait{opacity:1;transform:none}
+}
+
+/* ---------- Barre de progression de lecture ---------- */
+.progression{position:fixed;top:0;left:0;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--turq),var(--or));z-index:70;pointer-events:none}
+
+/* ---------- Parcours (filière + licence) dans l'en-tête ---------- */
+.hero .wrap>div{min-width:0}
+.parcours{margin-top:24px;max-width:min(560px,100%);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.parcours .lab{font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:10px}
+.segs{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.25)}
+.seg button{font:inherit;font-weight:700;font-size:.95rem;color:rgba(255,255,255,.82);background:transparent;border:0;border-radius:999px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+.seg button[aria-pressed=true]{background:#fff;color:var(--vert)}
+.seg.niv button[aria-pressed=true]{background:var(--or);color:#2B1B00}
+.parcours .res{margin:14px 0 10px;color:rgba(255,255,255,.9)}
+.parcours .res b{color:#FFD27A}
+.parcours .res.flash{animation:flash .45s ease}
+@keyframes flash{from{opacity:.15;transform:translateY(5px)}}
+.defil-cours,.ruban{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.defil-cours .piste,.ruban .piste{display:flex;gap:8px;width:max-content;animation:ticker var(--duree,40s) linear infinite}
+.defil-cours .piste span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600;white-space:nowrap}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.ruban{margin-top:14px}
+.ruban.inverse .piste{animation-direction:reverse}
+.ruban .piste{gap:10px}
+
+/* ---------- Titres qui apparaissent mot par mot ---------- */
+.mot{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .55s ease,transform .55s ease;transition-delay:calc(var(--i) * 55ms)}
+.vu .mot{opacity:1;transform:none}
+
+/* ---------- Vidéo de présentation ---------- */
+.video-sec{padding:84px 0 40px}
+.cadre-video{position:relative;margin:36px auto 0;max-width:1000px;aspect-ratio:16/9;border-radius:var(--rv,36px);overflow:hidden;background:#0a1a6b;box-shadow:0 40px 90px -35px rgba(10,30,120,.6);transform:scale(var(--sv,.88));transform-origin:50% 30%;will-change:transform}
+.cadre-video video{width:100%;height:100%;object-fit:cover;display:block}
+.ctrl-video{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.btn-video{pointer-events:auto;font:inherit;font-weight:700;font-size:.92rem;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-video:hover{background:rgba(0,0,0,.6)}
+#btn-lecture{width:42px;padding:9px 0}
+.avance-video{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+.avance-video span{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--or));transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- Ligne du parcours « Comment ça marche » ---------- */
+.ligne-etapes{position:absolute;left:44px;top:0;height:4px;width:calc((100% - 36px) / 3 * 2 + 36px);background:var(--ligne);border-radius:9px;z-index:1;overflow:hidden}
+.ligne-etapes span{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--turq));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.etape::before{z-index:2;background:var(--ligne);color:var(--doux);box-shadow:none;transition:background .4s,color .4s,box-shadow .4s,transform .4s}
+.etape.on::before{background:var(--or);color:#2B1B00;box-shadow:0 8px 20px -6px rgba(244,182,63,.8);transform:scale(1.08)}
+
+/* ---------- Devise qui s'allume au défilement ---------- */
+.devise{padding:70px 0 90px;text-align:center}
+.devise-txt{font-size:clamp(2.1rem,7vw,4.8rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;max-width:980px;margin-inline:auto}
+.devise-txt span{opacity:.14;transition:opacity .15s linear}
+.devise-sig{display:block;margin-top:20px;color:var(--doux);font-weight:600}
+
+/* ---------- Communauté WhatsApp ---------- */
+.commu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.carte-wa{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:24px;transition:transform .25s,box-shadow .25s}
+.carte-wa:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
+.carte-wa .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:#25D366;color:#fff;margin-bottom:8px}
+.carte-wa .ico svg{width:28px;height:28px}
+.carte-wa b{font-size:1.12rem}
+.carte-wa span{color:var(--doux)}
+.carte-wa em{font-style:normal;font-weight:700;color:#128C7E;margin-top:auto;padding-top:8px}
+@media (prefers-color-scheme:dark){.carte-wa em{color:#4ADE80}}
+.wa-flottant{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:61;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);transition:transform .2s}
+.wa-flottant:hover{transform:scale(1.07)}
+.wa-flottant svg{width:32px;height:32px}
+
+/* ---------- Partage ---------- */
+.btn-partage{background:#25D366;color:#fff;box-shadow:0 10px 26px -10px rgba(37,211,102,.8)}
+.btn-partage:hover{transform:translateY(-2px)}
+.btn-partage svg{width:22px;height:22px}
+.final .actions-final{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.partage-ok{display:block;margin-top:12px;font-size:.9rem;color:rgba(255,255,255,.8);min-height:1.2em}
+
+/* ---------- Confiance : vérification ---------- */
+.verif{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:16px 18px;border-radius:18px;background:var(--vert);color:#fff}
+.verif .e{font-size:1.4rem;line-height:1}
+.verif b{display:block}
+.verif span{opacity:.85;font-size:.95rem}
+
+/* ---------- Nouveautés ---------- */
+.nouv{max-width:780px;margin:36px auto 0;position:relative;padding-left:30px}
+.nouv::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--turq),var(--or))}
+.maj{position:relative;background:var(--carte);border:1px solid var(--ligne);border-radius:18px;padding:16px 20px;margin-bottom:14px}
+.maj::before{content:"";position:absolute;left:-27px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px var(--creme)}
+.maj time{font-weight:800;color:var(--vert-2);font-size:.9rem}
+@media (prefers-color-scheme:dark){.maj time{color:var(--turq)}}
+.maj ul{list-style:none;margin-top:4px;display:grid;gap:4px}
+.maj li{color:var(--encre)}
+.maj .neuf{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--or);color:#2B1B00;vertical-align:2px}
+.footer-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:10px}
+
+/* ---------- Arrivée animée de l'en-tête ---------- */
+.ent{opacity:0;transform:translateY(18px);animation:entre .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+.ent-droite{opacity:0;transform:translateX(40px) rotate(6deg);animation:entreDroite 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes entre{to{opacity:1;transform:none}}
+@keyframes entreDroite{to{opacity:1;transform:none}}
+.hero h1 .ligne{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .ligne>span{display:inline-block;transform:translateY(110%);animation:monte .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes monte{to{transform:none}}
+.sous .w{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(10px);animation:motApparait .55s ease forwards;animation-delay:calc(var(--d0,.8s) + var(--i) * 55ms)}
+.sous .w.fort{color:#FFD27A;font-weight:600}
+@keyframes motApparait{to{opacity:1;filter:none;transform:none}}
+.tape{margin:-12px 0 26px;font-weight:600;font-size:clamp(1rem,2.3vw,1.15rem);color:rgba(255,255,255,.85);min-height:1.6em}
+.tape b{color:#FFD27A;font-weight:800}
+.caret{display:inline-block;width:3px;height:1.1em;margin-left:3px;vertical-align:-3px;background:#FFD27A;border-radius:2px;animation:clignote 1s steps(1) infinite}
+@keyframes clignote{50%{opacity:0}}
+.puce.ent-pop{opacity:0;animation:pop .6s cubic-bezier(.3,1.5,.5,1) forwards,flotte2 5s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + .6s)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.orbe{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none}
+.orbe.o1{width:380px;height:380px;background:#2BB39A;top:-120px;right:8%;animation:derive 14s ease-in-out infinite alternate}
+.orbe.o2{width:300px;height:300px;background:#F4B63F;bottom:-140px;left:-60px;opacity:.28;animation:derive 18s ease-in-out infinite alternate-reverse}
+@keyframes derive{to{transform:translate(-80px,60px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){
+  .ent,.ent-droite,.sous .w,.puce.ent-pop,.hero h1 .ligne>span{opacity:1!important;transform:none!important;filter:none!important}
+}
+
+/* ---------- Vidéo dans l'en-tête ---------- */
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+.hero-video{margin-top:96px}
+.hero-video{position:relative;z-index:1}
+.hero .cadre-video{margin:0;max-width:none;transform:none;border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12)}
+.hero-video .p1{left:-18px;top:-24px}
+.hero-video .p2{right:-26px;top:auto;bottom:-30px;right:auto;left:42%}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero .wrap,.demo .wrap{grid-template-columns:1fr}
+  .hero{padding-top:100px;text-align:center}
+  .hero .sous{margin-inline:auto}
+  .hero .actions,.confiance{justify-content:center}
+  .hero .tel{margin-top:16px}
+  .grille-atouts{grid-template-columns:1fr 1fr}
+  .commu{grid-template-columns:1fr 1fr}
+  .demo .tel{order:2}
+  .parcours{margin-inline:auto}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero .wrap>div:first-child{display:contents}
+  .hero .signature,.hero h1{order:-2}
+  .hero-video{order:-1;margin:22px 0 4px;min-width:0}
+  .hero-video .puce{display:none}
+  .hero .signature,.hero .compte{justify-self:center}
+  .hero .sous{margin-top:20px}
+  .segs{justify-content:center}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .barre .btn{display:none}
+  .chiffres .grille{grid-template-columns:1fr 1fr}
+  .chiffre:nth-child(2){border-right:0}
+  .chiffre:nth-child(-n+2){border-bottom:1px solid var(--ligne)}
+  .grille-atouts,.etapes,.prog,.offres,.commu{grid-template-columns:1fr}
+  .wa-flottant{bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:52px;right:14px}
+  .final .actions-final .btn{width:100%}
+  .etapes{gap:30px}
+  .video-sec{padding:64px 0 24px}
+  .btn-video{font-size:.82rem;padding:7px 12px}
+  .ctrl-video{left:10px;right:10px;bottom:12px}
+  .etape{padding:24px 22px 22px 80px;z-index:2}
+  .etape::before{top:24px;left:22px}
+  .ligne-etapes{left:40px;top:30px;bottom:30px;width:4px;height:auto;z-index:0}
+  .ligne-etapes span{height:100%;width:100%;transform-origin:50% 0;transform:scaleY(var(--p,0))}
+  .install{padding:22px;grid-template-columns:1fr}
+  .panneau.actif{grid-template-columns:1fr}
+  .hero .actions .btn{width:100%}
+  .p1{left:-8px}.p2{right:-8px}.p3{left:4px}
+  .puce{font-size:.8rem;padding:8px 11px}
+  .barre-mobile{display:block}
+}
+</style>
+</head>
+<body>
+<div class="progression" id="progression"></div>
+
+<!-- ============ BARRE DU HAUT ============ -->
+<header class="barre" id="barre">
+  <div class="wrap">
+    <a class="marque" href="#haut"><img src="img/logo.png" alt="" width="40" height="40">Révision INFAS</a>
+    <a class="btn btn-or js-appli" href="#">Ouvrir l'appli <span class="fl">→</span></a>
+  </div>
+</header>
+
+<!-- ============ EN-TÊTE ============ -->
+<section class="hero" id="haut">
+  <div class="orbe o1"></div><div class="orbe o2"></div>
+  <div class="wrap">
+    <div>
+      <div class="signature ent" style="--d:.1s">Créé par <b>Daniel Noufe</b> · INFAS</div>
+      <h1><span class="ligne"><span style="--d:.3s">Tu vas l'avoir,</span></span><span class="ligne"><span class="or" style="--d:.5s">ton D.E&nbsp;💪</span></span></h1>
+      <p class="sous" id="sous-titre">L'appli de révision des étudiants infirmiers et sages-femmes de l'INFAS : des milliers de questions corrigées et expliquées, des résumés, des flashcards et un programme qui t'accompagne jusqu'à l'examen.</p>
+      <p class="tape ent" style="--d:1s" aria-hidden="true">📚 Aujourd'hui, je révise <b id="tape-mot"></b><span class="caret"></span></p>
+      <div class="actions ent" style="--d:1.3s">
+        <a class="btn btn-or btn-respire js-appli" href="#">Ouvrir Révision INFAS <span class="fl">→</span></a>
+        <a class="btn btn-clair" href="#installer">📲 L'installer sur mon téléphone</a>
+      </div>
+      <div class="parcours ent" id="parcours" style="--d:1.6s">
+        <div class="lab">Choisis ton parcours</div>
+        <div class="segs">
+          <div class="seg fil" role="group" aria-label="Filière">
+            <button type="button" data-fil="I" aria-pressed="true">🩺 Infirmier(e)</button>
+            <button type="button" data-fil="S" aria-pressed="false">🤰🏾 Sage-femme</button>
+          </div>
+          <div class="seg niv" role="group" aria-label="Licence">
+            <button type="button" data-niv="1" aria-pressed="false">L1</button>
+            <button type="button" data-niv="2" aria-pressed="false">L2</button>
+            <button type="button" data-niv="3" aria-pressed="true">L3</button>
+          </div>
+        </div>
+        <p class="res" id="parcours-res"></p>
+        <div class="defil-cours"><div class="piste" id="parcours-cours"></div></div>
+      </div>
+      <div class="confiance ent" style="--d:1.85s">
+        <span>✅ Gratuit pour commencer</span>
+        <span>🔐 Connexion Google en un geste</span>
+        <span>📱 Pensé pour le téléphone</span>
+      </div>
+      <div class="compte ent" id="compte" style="--d:2.05s" hidden><span class="j" id="compte-j">J-0</span> <span id="compte-txt">avant le D.E 2026 · 12 décembre</span></div>
+    </div>
+
+    <div class="hero-video" id="hero-tel">
+      <div class="ent-droite" style="--d:.45s">
+        <div class="cadre-video" id="cadre-video">
+          <video id="video-pres" src="video/presentation.mp4" poster="video/apercu-video.jpg" muted loop playsinline autoplay preload="auto" aria-label="Vidéo de présentation de l'appli Révision INFAS"></video>
+          <div class="ctrl-video">
+            <button type="button" id="btn-son" class="btn-video">🔇 Activer le son</button>
+            <button type="button" id="btn-lecture" class="btn-video" aria-label="Pause">❚❚</button>
+          </div>
+          <div class="avance-video"><span id="avance-video"></span></div>
+        </div>
+      </div>
+      <div class="puce p1 ent-pop" style="--d:1.5s">✅ <span>Bonne réponse<small>+ l'explication tout de suite</small></span></div>
+      <div class="puce p2 ent-pop" style="--d:1.9s">🔥 <span>Série de 7 jours<small>garde le rythme</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHIFFRES ============ -->
+<section class="chiffres">
+  <div class="wrap">
+    <div class="grille apparait">
+      <div class="chiffre"><b data-compte="23000" data-plus="+">0</b><span>questions corrigées</span></div>
+      <div class="chiffre"><b data-compte="440" data-plus="+">0</b><span>sujets d'entraînement</span></div>
+      <div class="chiffre"><b data-compte="25">0</b><span>cours et matières</span></div>
+      <div class="chiffre"><b>L1 → L3</b><span>IDE · SF · IADE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATOUTS ============ -->
+<section id="atouts">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Ce que l'appli t'offre</span>
+      <h2>Tout ce qu'il faut pour réviser, au même endroit</h2>
+      <p class="intro">Fini les polycopiés éparpillés : chaque matière a ses quiz, ses résumés, ses flashcards et son cours complet.</p>
+    </div>
+    <div class="grille-atouts">
+      <article class="atout apparait"><div class="ico">✍️</div><h3>Quiz par sujets de 50</h3><p>QCM, vrai/faux, questions ouvertes et cas cliniques, dans l'ordre du cours ou en mode chronométré comme le jour J.</p></article>
+      <article class="atout apparait"><div class="ico">💡</div><h3>Correction expliquée</h3><p>Après chaque réponse : l'explication, une image, une technique de mémorisation et l'essentiel à retenir.</p></article>
+      <article class="atout apparait"><div class="ico">🏛️</div><h3>Sujets D.E et examens blancs</h3><p>La Correction Nationale des examens blancs IDE/SF et les sujets de préparation au D.E, pour t'entraîner en conditions réelles.</p></article>
+      <article class="atout apparait"><div class="ico">📋</div><h3>Résumés de cours</h3><p>Tableaux, comparatifs, schémas et fiches pour revoir un chapitre en quelques minutes.</p></article>
+      <article class="atout apparait"><div class="ico">🃏</div><h3>Flashcards</h3><p>Des cartes à répétition espacée : l'appli te repropose ce que tu oublies, au bon moment.</p></article>
+      <article class="atout apparait"><div class="ico">📈</div><h3>Ta progression</h3><p>Niveaux, série de jours, notes par matière et notions difficiles à revoir : tu sais toujours où tu en es.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORRECTION EXPLIQUÉE ============ -->
+<section class="demo">
+  <div class="wrap">
+    <div class="tel defile apparait">
+      <div class="ecran"><img src="img/ecran-correction.webp" alt="Une question corrigée avec l'explication, l'image, la technique de mémorisation et le schéma" width="716" height="3314" loading="lazy"></div>
+    </div>
+    <div class="apparait">
+      <span class="sur-titre">Chaque réponse t'apprend quelque chose</span>
+      <h2>Tu ne retiens pas seulement la bonne lettre</h2>
+      <p class="intro">Dès que tu réponds, l'appli t'explique pourquoi. Tu comprends, tu mémorises, et la même notion ne te piège plus le jour de l'examen.</p>
+      <div class="blocs">
+        <div class="bloc"><span class="e">💡</span><div><b>L'explication</b><span>La bonne réponse et sa justification, tirées du cours.</span></div></div>
+        <div class="bloc"><span class="e">🖼️</span><div><b>L'image ou le tableau</b><span>Pour voir la notion au lieu de seulement la lire.</span></div></div>
+        <div class="bloc"><span class="e">🧠</span><div><b>La technique de mémorisation</b><span>Un moyen simple de t'en souvenir le jour J.</span></div></div>
+        <div class="bloc"><span class="e">📌</span><div><b>À retenir et schéma</b><span>L'essentiel en une phrase et en un coup d'œil.</span></div></div>
+      </div>
+      <div class="verif"><span class="e">🛡️</span><div><b>Des contenus vérifiés</b><span>Tu peux signaler une erreur sous chaque question. Les signalements sont vérifiés par une équipe d'étudiants et de formateurs, puis la correction est mise en ligne pour tout le monde.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATIÈRES ============ -->
+<section id="matieres">
+  <div class="wrap centre">
+    <div class="apparait">
+      <span class="sur-titre">Les matières</span>
+      <h2>Ta filière, ton année, tes cours</h2>
+      <p class="intro">Tu choisis ta filière et ton année : l'appli t'affiche les cours qui te concernent. Tu peux aussi ouvrir ceux des autres années.</p>
+    </div>
+    <div class="filieres apparait">
+      <span class="fil">🩺 IDE <small>· Infirmier(e)</small></span>
+      <span class="fil">🤰🏾 SF <small>· Sage-femme</small></span>
+      <span class="fil">💉 IADE <small>· Anesthésie</small></span>
+    </div>
+    <div class="ruban apparait" id="ruban-1"><div class="piste">
+      <span class="rub">🎓 Sujets D.E <em>· Correction Nationale</em></span>
+      <span class="rub">🩺 Médecine <em>· VIH, ORL, Dermato…</em></span>
+      <span class="rub">🔪 Chirurgie</span>
+      <span class="rub">🧸 Pédiatrie <em>· Santé infantile</em></span>
+      <span class="rub">🤰🏾 Gynéco-Obstétrique <em>· SSR · PF</em></span>
+      <span class="rub">🚑 SONU</span>
+      <span class="rub">📊 Santé publique</span>
+      <span class="rub">💊 Pharmacologie</span>
+      <span class="rub">🦴 Anatomie &amp; Physiologie</span>
+      <span class="rub">🦟 Pathologies tropicales</span>
+      <span class="rub">🦋 Endocrinologie-Oncologie</span>
+      <span class="rub">🧮 Formules et scores</span>
+    </div></div>
+    <div class="ruban inverse apparait" id="ruban-2"><div class="piste"></div></div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Comment ça marche</span>
+      <h2>Prêt à réviser en moins d'une minute</h2>
+    </div>
+    <div class="etapes" id="etapes">
+      <div class="ligne-etapes" aria-hidden="true"><span></span></div>
+      <div class="etape apparait"><h3>Connecte-toi</h3><p>Avec ton compte Google, en un seul geste. Pas de mot de passe à retenir.</p></div>
+      <div class="etape apparait"><h3>Choisis ta filière et ton année</h3><p>IDE, SF ou IADE, de la L1 à la L3. Tes cours s'affichent aussitôt.</p></div>
+      <div class="etape apparait"><h3>Révise à ton rythme</h3><p>Quiz, résumés, flashcards : ta progression est enregistrée à chaque réponse.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMME ============ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Ton programme de révision</span>
+      <h2>Un plan clair, semaine après semaine</h2>
+      <p class="intro">Choisis la durée qui te correspond : l'appli répartit les sujets et t'indique quoi faire chaque semaine jusqu'au D.E.</p>
+    </div>
+    <div class="prog">
+      <div class="duree apparait"><b>3 mois</b><strong>Essentiel</strong><p>Pour aller droit au but quand l'examen approche.</p></div>
+      <div class="duree vedette apparait"><b>6 mois</b><strong>Standard</strong><p>Le rythme équilibré pour tout revoir sans s'épuiser.</p></div>
+      <div class="duree apparait"><b>1 an</b><strong>En profondeur</strong><p>Pour prendre de l'avance dès le début de l'année.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFRES ============ -->
+<section id="offres" style="padding-top:20px">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Gratuit + options Premium</span>
+      <h2>Commence gratuitement</h2>
+      <p class="intro">L'appli est gratuite pour démarrer. Si tu veux aller plus loin, des options Premium sont disponibles directement dans l'appli.</p>
+    </div>
+    <div class="offres">
+      <div class="offre apparait">
+        <h3>Gratuit</h3>
+        <span class="tag">Pour bien démarrer</span>
+        <ul>
+          <li>Tes cours selon ta filière et ta licence</li>
+          <li>Des questions et des explications gratuites chaque jour</li>
+          <li>Ton programme de révision et ta progression</li>
+          <li>Installation sur ton téléphone</li>
+          <li>Connexion Google en un geste</li>
+        </ul>
+      </div>
+      <div class="offre premium apparait">
+        <h3>Options Premium</h3>
+        <span class="tag">Pour aller plus loin</span>
+        <ul>
+          <li>Tous les sujets débloqués, dans toutes les matières</li>
+          <li>Toutes les explications complètes</li>
+          <li>Examens blancs illimités</li>
+          <li>La calculatrice intégrée</li>
+          <li>Ton suivi détaillé et « Mes notes »</li>
+          <li>« Refaire mes erreurs » pour revoir tes points faibles</li>
+        </ul>
+        <div class="paiement">Paiement dans l'appli : <span class="mm om">Orange Money</span><span class="mm wv">Wave</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALLATION ============ -->
+<section id="installer" style="padding-top:20px">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Installation</span>
+      <h2>Mets l'appli sur ton écran d'accueil</h2>
+      <p class="intro">Pas besoin de Play Store : l'appli s'installe depuis le navigateur, prend très peu de place et s'ouvre comme une vraie application.</p>
+    </div>
+    <div class="install apparait">
+      <div class="onglets" role="tablist">
+        <button class="onglet" role="tab" aria-selected="true" data-p="android">🤖 Android</button>
+        <button class="onglet" role="tab" aria-selected="false" data-p="iphone">🍎 iPhone</button>
+      </div>
+      <div class="panneau actif" id="p-android">
+        <div class="pas"><span class="n">ÉTAPE 1</span><b>Ouvre l'appli</b><p>Touche le bouton <span class="kbd">Ouvrir Révision INFAS</span> depuis Chrome.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 2</span><b>Ouvre le menu</b><p>Touche les trois points <span class="kbd">⋮</span> en haut à droite de Chrome.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 3</span><b>Installe</b><p>Choisis <span class="kbd">Installer l'application</span> ou <span class="kbd">Ajouter à l'écran d'accueil</span>.</p></div>
+      </div>
+      <div class="panneau" id="p-iphone">
+        <div class="pas"><span class="n">ÉTAPE 1</span><b>Ouvre l'appli dans Safari</b><p>Touche le bouton <span class="kbd">Ouvrir Révision INFAS</span>.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 2</span><b>Touche Partager</b><p>Le carré avec une flèche <span class="kbd">⬆︎</span>, en bas de l'écran.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 3</span><b>Ajoute-la</b><p>Choisis <span class="kbd">Sur l'écran d'accueil</span>, puis <span class="kbd">Ajouter</span>.</p></div>
+      </div>
+      <div style="grid-column:1/-1;text-align:center">
+        <a class="btn btn-or js-appli" href="#">Ouvrir Révision INFAS <span class="fl">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOUVEAUTÉS ============ -->
+<section id="nouveautes" style="padding-top:20px">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Nouveautés</span>
+      <h2>Une appli qui s'améliore chaque semaine</h2>
+      <p class="intro">Nouveaux sujets, corrections, nouvelles fonctions : voici les dernières mises à jour de Révision INFAS.</p>
+    </div>
+    <div class="nouv apparait" id="liste-maj"></div>
+  </div>
+</section>
+
+<!-- ============ COMMUNAUTÉ ============ -->
+<section id="communaute" style="padding-top:20px">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Rejoins la communauté</span>
+      <h2>Tu n'es pas seul pour réviser</h2>
+      <p class="intro">Suis les annonces, échange avec les autres étudiants et pose tes questions à l'administrateur.</p>
+    </div>
+    <div class="commu">
+      <a class="carte-wa apparait" id="lien-chaine" href="#" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>La chaîne WhatsApp</b><span>Les nouveautés, les rappels et les annonces avant le D.E.</span><em>Suivre la chaîne →</em></a>
+      <a class="carte-wa apparait" id="lien-groupe" href="#" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>Le groupe des étudiants</b><span>Échange avec les étudiants IDE et SF qui révisent comme toi.</span><em>Rejoindre le groupe →</em></a>
+      <a class="carte-wa apparait" id="lien-admin" href="#" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span><b>Écrire à l'administrateur</b><span>Une question sur l'appli, Premium ou un paiement ? Écris directement.</span><em>Envoyer un message →</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">Questions fréquentes</span>
+      <h2>Tu te demandes peut-être…</h2>
+    </div>
+    <div class="faq">
+      <details class="apparait"><summary>L'appli est-elle vraiment gratuite ?</summary><p>Oui, tu peux t'inscrire et réviser gratuitement. Des options Premium existent pour ceux qui veulent plus de contenus ; tu les découvres dans l'appli, sans obligation.</p></details>
+      <details class="apparait"><summary>Les contenus suivent-ils les cours de l'INFAS ?</summary><p>Les quiz, résumés et explications sont construits à partir des cours de l'INFAS, filière par filière et année par année. Ils sont relus et mis à jour régulièrement.</p></details>
+      <details class="apparait"><summary>Que faire si je trouve une erreur dans une question ?</summary><p>Sous chaque correction, touche « Signaler une erreur dans cette question ». Une équipe d'étudiants et de formateurs vérifie ton signalement, puis la question est corrigée pour tout le monde.</p></details>
+      <details class="apparait"><summary>Est-ce que ça marche avec peu de connexion ?</summary><p>L'appli est légère et garde ce que tu as déjà ouvert sur ton téléphone. Une connexion reste utile pour te connecter et recevoir les nouveautés.</p></details>
+      <details class="apparait"><summary>Ma progression est-elle enregistrée ?</summary><p>Oui. Tes réponses, tes niveaux et ta série de jours sont enregistrés à chaque question.</p></details>
+      <details class="apparait"><summary>Comment passer en Premium ?</summary><p>Directement dans l'appli, avec le bouton « Passer Premium ». Tu paies par Orange Money ou Wave, et ton accès s'active dès que le paiement est confirmé. Si tu as reçu un code d'activation, tu peux aussi l'entrer dans ton compte.</p></details>
+      <details class="apparait"><summary>Comment contacter l'administrateur ?</summary><p>Par WhatsApp, avec le bouton vert en bas de l'écran ou la rubrique « Rejoins la communauté ». Tu peux aussi suivre la chaîne pour recevoir les nouveautés.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEVISE ============ -->
+<section class="devise">
+  <div class="wrap">
+    <p class="devise-txt" id="devise">En marche vers la maîtrise et l'excellence.</p>
+    <span class="devise-sig">La devise de Révision INFAS · Créé par Daniel Noufe · INFAS</span>
+  </div>
+</section>
+
+<!-- ============ APPEL FINAL ============ -->
+<section class="final">
+  <div class="wrap">
+    <div class="boite apparait">
+      <img class="logo-final" src="img/logo.png" alt="Logo Révision INFAS" width="84" height="84" loading="lazy">
+      <h2>Ton D.E se prépare aujourd'hui</h2>
+      <p>Une question par jour vaut mieux que cent la veille. Ouvre l'appli et commence ton premier sujet maintenant.</p>
+      <div class="actions-final">
+        <a class="btn btn-or btn-respire js-appli" href="#">Ouvrir Révision INFAS <span class="fl">→</span></a>
+        <button type="button" class="btn btn-partage js-partage"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg> Partager à ma promo</button>
+      </div>
+      <span class="partage-ok" id="partage-ok" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">Créé par <b>Daniel Noufe</b> · INFAS</div>
+    <p>Révision INFAS — l'appli de révision des étudiants infirmiers et sages-femmes · © <span id="annee">2026</span></p>
+    <div class="footer-liens">
+      <a href="mentions.html">Mentions légales et confidentialité</a>
+      <a href="#" class="js-admin" target="_blank" rel="noopener">Contacter l'administrateur</a>
+      <a href="#communaute">Communauté WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flottant js-admin" href="#" target="_blank" rel="noopener" aria-label="Écrire à l'administrateur sur WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<div class="barre-mobile" id="barre-mobile">
+  <a class="btn btn-or js-appli" href="#">Ouvrir Révision INFAS <span class="fl">→</span></a>
+</div>
+
+<!-- Réglages du site (liens WhatsApp, appli, date du D.E) : voir le fichier config.js -->
+<script src="config.js"></script>
+<script>
+/* ===== Réglages lus dans config.js (avec des valeurs de secours) ===== */
+var R = window.REGLAGES || {};
+function reglage(cle, secours){ return (typeof R[cle] === "string") ? R[cle].trim() : secours; }
+var ADRESSE_APPLI = reglage("adresseAppli", "https://qidevelloper-cpu.github.io/daniel-noufe-revision-infas/");
+if (ADRESSE_APPLI && ADRESSE_APPLI.slice(-1) !== "/" && !/\.html?$/.test(ADRESSE_APPLI)) ADRESSE_APPLI += "/";
+var DATE_DE = reglage("dateExamen", "2026-12-12");
+var NOM_DE = reglage("nomExamen", "D.E 2026");
+/* Liens WhatsApp */
+var numeroWA = reglage("numeroWhatsApp", "").replace(/[^0-9]/g, "");
+if (/^0\d{9}$/.test(numeroWA)) numeroWA = "225" + numeroWA;
+var WA_ADMIN = numeroWA
+  ? "https://wa.me/" + numeroWA + "?text=" + encodeURIComponent(reglage("messageWhatsApp", "Bonjour, j'ai une question sur l'appli Révision INFAS."))
+  : reglage("lienWhatsAppAdmin", "https://wa.me/qr/XYT6WXIPPR3CH1");
+var WA_CHAINE = reglage("chaineWhatsApp", "");
+var WA_GROUPE = reglage("groupeWhatsApp", "");
+var JETON_STATS = reglage("jetonStats", "");
+
+/* Un lien vide masque son bouton */
+function lier(elements, url){
+  elements.forEach(function(el){ if (url) el.href = url; else el.style.display = "none"; });
+}
+lier(Array.prototype.slice.call(document.querySelectorAll(".js-admin, #lien-admin")), WA_ADMIN);
+lier([document.getElementById("lien-chaine")], WA_CHAINE);
+lier([document.getElementById("lien-groupe")], WA_GROUPE);
+if (!WA_CHAINE && !WA_GROUPE && !WA_ADMIN) document.getElementById("communaute").style.display = "none";
+if (JETON_STATS) {
+  var sc = document.createElement("script"); sc.defer = true;
+  sc.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  sc.setAttribute("data-cf-beacon", JSON.stringify({token: JETON_STATS}));
+  document.head.appendChild(sc);
+}
+
+/* Partager à ma promo */
+var MESSAGE_PARTAGE = reglage("messagePartage", "Je révise mon D.E avec Révision INFAS 🩺 : des milliers de questions corrigées et expliquées, des résumés, des flashcards et un programme de révision. Gratuit pour commencer 👉 ");
+if (MESSAGE_PARTAGE && !/\s$/.test(MESSAGE_PARTAGE)) MESSAGE_PARTAGE += " ";
+function adresseVitrine(){ return location.protocol.indexOf("http") === 0 ? location.origin + location.pathname.replace(/index\.html$/, "") : document.querySelector('link[rel=canonical]').href; }
+document.querySelectorAll(".js-partage").forEach(function(b){
+  b.addEventListener("click", function(){
+    var url = adresseVitrine();
+    if (navigator.share) {
+      navigator.share({title: "Révision INFAS", text: MESSAGE_PARTAGE, url: url}).catch(function(){});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(MESSAGE_PARTAGE + url), "_blank", "noopener");
+    }
+    document.getElementById("partage-ok").textContent = "Merci de faire connaître l'appli à ta promo 💚";
+  });
+});
+
+/* Nouveautés : lues en direct dans l'appli, avec une copie de secours */
+var MAJ_SECOURS = [
+  {date:"2026-11-15", notes:["Cours mis à jour : Correction nationale des examens blancs IDE/SF"]},
+  {date:"2026-11-14", notes:["Calculatrice : nombres longs lisibles, copier et coller","Santé publique D.E blancs 2026 : réponses et explications corrigées pour les 8 antennes"]},
+  {date:"2026-11-13", notes:["Nouveau : tableau d'honneur des étudiants qui améliorent l'appli 🏅"]}
+];
+function afficherMaj(liste){
+  var boite = document.getElementById("liste-maj");
+  boite.innerHTML = liste.slice(0, 3).map(function(m, k){
+    var d = new Date(m.date + "T12:00:00");
+    var jour = d.toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+    return '<div class="maj"><time datetime="' + m.date + '">' + jour + (k === 0 ? '<span class="neuf">Dernière mise à jour</span>' : "") + "</time><ul>" +
+      m.notes.map(function(n){ return "<li>" + n.replace(/[<>&]/g, "") + "</li>"; }).join("") + "</ul></div>";
+  }).join("");
+}
+function nettoyerNote(t){ return t.replace(/^🔄\s*/, "").replace(/CORRECTION NATIONAL DES EXAMENS BLANC IDE\/SF MAE/i, "Correction nationale des examens blancs IDE/SF"); }
+afficherMaj(MAJ_SECOURS);
+fetch(ADRESSE_APPLI + "version.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(v){
+  var parJour = {}, ordre = [];
+  (v.hist || []).forEach(function(h){
+    var notes = (h.notes || []).map(function(n){ return n.t; }).filter(function(t){ return t && !/^Nouvelle mise à jour$/i.test(t); }).map(nettoyerNote);
+    if (!notes.length) return;
+    if (!parJour[h.date]) { parJour[h.date] = []; ordre.push(h.date); }
+    notes.forEach(function(n){ if (parJour[h.date].indexOf(n) < 0) parJour[h.date].push(n); });
+  });
+  if (ordre.length) afficherMaj(ordre.map(function(d){ return {date:d, notes:parJour[d].slice(0, 4)}; }));
+}).catch(function(){});
+
+document.querySelectorAll(".js-appli").forEach(function(a){ a.href = ADRESSE_APPLI; });
+document.getElementById("annee").textContent = new Date().getFullYear();
+
+/* Compte à rebours avant le D.E (masqué une fois la date passée) */
+(function(){
+  var j = Math.ceil((new Date(DATE_DE + "T08:00:00") - new Date()) / 86400000);
+  if (j > 0 && j < 400) {
+    document.getElementById("compte-j").textContent = "J-" + j;
+    document.getElementById("compte-txt").textContent = "avant le " + NOM_DE + " · " + new Date(DATE_DE + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long"});
+    document.getElementById("compte").hidden = false;
+  }
+})();
+
+/* ===== En-tête : texte qui se déroule mot par mot (mots-clés en doré) ===== */
+(function(){
+  var p = document.getElementById("sous-titre");
+  var texte = "L'appli de révision des étudiants *infirmiers* et *sages-femmes* de l'INFAS : des *milliers de questions corrigées et expliquées,* des résumés, des flashcards et un programme qui t'accompagne *jusqu'à l'examen.*";
+  var i = 0, html = [];
+  texte.split(/(\*[^*]+\*)/).forEach(function(bout){
+    if (!bout) return;
+    var fort = bout.charAt(0) === "*";
+    bout.replace(/\*/g, "").split(/\s+/).forEach(function(m){
+      if (m) html.push('<span class="w' + (fort ? " fort" : "") + '" style="--i:' + (i++) + '">' + m + "</span>");
+    });
+  });
+  p.setAttribute("aria-label", texte.replace(/\*/g, ""));
+  p.innerHTML = html.join(" ");
+})();
+
+/* ===== En-tête : matière tapée au clavier, en boucle ===== */
+(function(){
+  var mots = ["la Pédiatrie", "la Santé publique", "le SONU", "la Gynéco-Obstétrique", "la Pharmacologie", "les sujets du D.E", "l'Anatomie", "la Chirurgie", "les Pathologies tropicales"];
+  var el = document.getElementById("tape-mot"), k = 0, n = 0, efface = false;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = mots[0]; return; }
+  function pas(){
+    var mot = mots[k];
+    if (!efface) { n++; el.textContent = mot.slice(0, n);
+      if (n === mot.length) { efface = true; return setTimeout(pas, 1500); }
+      return setTimeout(pas, 65);
+    }
+    n--; el.textContent = mot.slice(0, n);
+    if (n === 0) { efface = false; k = (k + 1) % mots.length; return setTimeout(pas, 300); }
+    setTimeout(pas, 32);
+  }
+  setTimeout(pas, 2600);
+})();
+
+/* ===== Parcours : filière + licence → cours disponibles (tiré du catalogue de l'appli) ===== */
+var COURS = [["Correction 2025","📝",6698,"IS","3"],["VIH","🎗️",260,"IS","23"],["ORL","👂",200,"I","3"],["Endo-Onco","🦋",300,"IS","3"],["Dermato","🧴",330,"I","3"],["Pathotrop","🦟",296,"IS","123"],["Médecine IDE2","🩺",331,"I","23"],["Médecine","🩺",500,"I","23"],["Ophtalmo","👁️",297,"IS","3"],["Chirurgie","🔪",548,"IS","123"],["Santé infantile","🍼",791,"IS","123"],["Pédiatrie","🧸",1879,"IS","123"],["Exercices Pédia","✍️",779,"IS","123"],["Résumé Pédiatrie D.E","📋",0,"IS","123"],["Gynéco-Obst.","🤰🏾",1260,"S","23"],["SSR · PF","🌸",248,"S","23"],["SONU","🚑",800,"S","23"],["Santé publique","📊",599,"IS","123"],["Pharmaco","💊",390,"IS","23"],["Digestif","🍽️",325,"IS","123"],["Syst. nerveux","🧠",767,"IS","123"],["Ostéo-Arthro","🦴",751,"IS","123"],["Cyto-Histo","🔬",786,"IS","123"],["Prépa D.E","🎓",3639,"IS","3"],["Formules","🧮",339,"IS","123"]];
+var choix = {fil:"I", niv:"3"};
+function majParcours(){
+  var liste = COURS.filter(function(c){ return c[3].indexOf(choix.fil) > -1 && c[4].indexOf(choix.niv) > -1; });
+  var q = liste.reduce(function(t,c){ return t + c[2]; }, 0);
+  var res = document.getElementById("parcours-res");
+  res.innerHTML = "<b>" + liste.length + " cours</b> et <b>" + q.toLocaleString("fr-FR") + " questions</b> pour " +
+    (choix.fil === "I" ? "Infirmier(e)" : "Sage-femme") + " · Licence " + choix.niv;
+  res.classList.remove("flash"); void res.offsetWidth; res.classList.add("flash");
+  var html = liste.map(function(c){ return "<span>" + c[1] + " " + c[0] + "</span>"; }).join("");
+  var piste = document.getElementById("parcours-cours");
+  piste.innerHTML = html + html;
+  piste.style.setProperty("--duree", (liste.length * 3.2) + "s");
+}
+document.querySelectorAll("#parcours button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var cle = b.dataset.fil ? "fil" : "niv";
+    choix[cle] = b.dataset[cle];
+    b.parentNode.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+    majParcours();
+  });
+});
+majParcours();
+
+/* ===== Rubans de matières qui défilent ===== */
+(function(){
+  var p1 = document.querySelector("#ruban-1 .piste"), p2 = document.querySelector("#ruban-2 .piste");
+  var chips = Array.prototype.slice.call(p1.children);
+  var moitie = Math.ceil(chips.length / 2);
+  var a = chips.slice(0, moitie), b = chips.slice(moitie);
+  p1.innerHTML = ""; [a, a].forEach(function(l){ l.forEach(function(c){ p1.appendChild(c.cloneNode(true)); }); });
+  [b, b].forEach(function(l){ l.forEach(function(c){ p2.appendChild(c.cloneNode(true)); }); });
+  p1.style.setProperty("--duree", "38s"); p2.style.setProperty("--duree", "34s");
+})();
+
+/* ===== Titres découpés en mots ===== */
+document.querySelectorAll(".apparait h2, h2.apparait").forEach(function(h){
+  var i = 0;
+  h.innerHTML = h.textContent.trim().split(/\s+/).map(function(m){ return '<span class="mot" style="--i:' + (i++) + '">' + m + "</span>"; }).join(" ");
+});
+
+/* ===== Devise découpée en mots ===== */
+var devise = document.getElementById("devise");
+devise.innerHTML = devise.textContent.split(" ").map(function(m){ return "<span>" + m + "</span>"; }).join(" ");
+var motsDevise = Array.prototype.slice.call(devise.children);
+
+/* ===== Vidéo de présentation ===== */
+var video = document.getElementById("video-pres");
+var cadreVideo = document.getElementById("cadre-video");
+var btnSon = document.getElementById("btn-son"), btnLecture = document.getElementById("btn-lecture");
+var pauseVoulue = false;
+function majBoutons(){
+  btnSon.textContent = video.muted ? "🔇 Activer le son" : "🔊 Couper le son";
+  btnLecture.textContent = video.paused ? "▶" : "❚❚";
+  btnLecture.setAttribute("aria-label", video.paused ? "Lecture" : "Pause");
+}
+btnSon.addEventListener("click", function(){
+  video.muted = !video.muted;
+  if (!video.muted) { video.currentTime = 0; pauseVoulue = false; video.play().catch(function(){}); }
+  majBoutons();
+});
+btnLecture.addEventListener("click", function(){
+  if (video.paused) { pauseVoulue = false; video.play().catch(function(){}); } else { pauseVoulue = true; video.pause(); }
+});
+video.addEventListener("play", majBoutons); video.addEventListener("pause", majBoutons);
+video.addEventListener("timeupdate", function(){
+  if (video.duration) document.getElementById("avance-video").style.transform = "scaleX(" + (video.currentTime / video.duration) + ")";
+});
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting && e.intersectionRatio > 0.45) { if (!pauseVoulue) video.play().catch(function(){}); }
+      else if (!video.paused) video.pause();
+    });
+  }, {threshold:[0, 0.45, 0.8]}).observe(cadreVideo);
+}
+majBoutons();
+
+var heroTel = document.getElementById("hero-tel");
+var etapes = document.getElementById("etapes");
+var cartesEtapes = Array.prototype.slice.call(etapes.querySelectorAll(".etape"));
+var barreLecture = document.getElementById("progression");
+function borne(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+function animerAuDefilement(){
+  var y = window.scrollY, vh = window.innerHeight;
+  barreLecture.style.transform = "scaleX(" + borne(y / (document.documentElement.scrollHeight - vh)) + ")";
+
+  var r = cadreVideo.getBoundingClientRect();
+  var pv = borne((vh - r.top) / (vh * 0.75));
+  cadreVideo.style.setProperty("--sv", (0.88 + 0.12 * pv).toFixed(4));
+  var rmax = window.innerWidth < 640 ? 22 : 36;
+  cadreVideo.style.setProperty("--rv", Math.round(rmax - (rmax - 14) * pv) + "px");
+
+  r = etapes.getBoundingClientRect();
+  var pe = borne((vh * 0.8 - r.top) / (r.height + vh * 0.15));
+  etapes.style.setProperty("--p", pe);
+  cartesEtapes.forEach(function(c, k){ c.classList.toggle("on", pe >= k * 0.45 + 0.02); });
+
+  r = devise.getBoundingClientRect();
+  var pd = borne((vh * 0.92 - r.top) / (vh * 0.55));
+  motsDevise.forEach(function(m, k){ m.style.opacity = 0.14 + 0.86 * borne(pd * motsDevise.length - k); });
+}
+var enAttente = false;
+function demander(){ if (!enAttente) { enAttente = true; requestAnimationFrame(function(){ enAttente = false; animerAuDefilement(); }); } }
+window.addEventListener("scroll", demander, {passive:true});
+window.addEventListener("resize", demander);
+window.addEventListener("load", demander);
+animerAuDefilement();
+
+/* Hauteur de l'écran du téléphone pour le défilement de la démo */
+function hauteurDemo(){ document.querySelectorAll(".defile .ecran").forEach(function(e){ e.style.setProperty("--h", (e.clientHeight - 26) + "px"); }); }
+window.addEventListener("resize", hauteurDemo); hauteurDemo();
+
+/* Barre du haut + barre fixe mobile */
+var barre = document.getElementById("barre"), bm = document.getElementById("barre-mobile");
+function surDefilement(){
+  var y = window.scrollY;
+  barre.classList.toggle("collee", y > 30);
+  var fin = document.body.scrollHeight - window.innerHeight - y < 260;
+  bm.classList.toggle("visible", y > 520 && !fin);
+}
+window.addEventListener("scroll", surDefilement, {passive:true}); surDefilement();
+
+/* Apparition au défilement + compteurs */
+function compter(el){
+  var cible = +el.dataset.compte, plus = el.dataset.plus || "", t0 = null;
+  function pas(t){ if(!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1), v = Math.round(cible * (1 - Math.pow(1 - p, 3)));
+    el.textContent = v.toLocaleString("fr-FR") + (p === 1 ? plus : ""); if (p < 1) requestAnimationFrame(pas); }
+  requestAnimationFrame(pas);
+}
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add("vu");
+      e.target.querySelectorAll("[data-compte]").forEach(compter); io.unobserve(e.target); });
+  }, {threshold:.15});
+  document.querySelectorAll(".apparait").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".apparait").forEach(function(el){ el.classList.add("vu"); });
+  document.querySelectorAll("[data-compte]").forEach(function(el){ el.textContent = (+el.dataset.compte).toLocaleString("fr-FR") + (el.dataset.plus||""); });
+}
+
+/* Onglets d'installation (iPhone ouvert par défaut sur iPhone) */
+function ouvrir(p){
+  document.querySelectorAll(".onglet").forEach(function(o){ o.setAttribute("aria-selected", o.dataset.p === p); });
+  document.querySelectorAll(".panneau").forEach(function(x){ x.classList.toggle("actif", x.id === "p-" + p); });
+}
+document.querySelectorAll(".onglet").forEach(function(o){ o.addEventListener("click", function(){ ouvrir(o.dataset.p); }); });
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) ouvrir("iphone");
+</script>
+</body>
+</html>
