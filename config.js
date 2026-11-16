@@ -44,7 +44,7 @@ var REGLAGES = {
 
   /* ---------- Statistiques ---------- */
 
-  // Jeton Cloudflare Web Analytics. Inutile sur Cloudflare Pages
-  // (il suffit d'activer Web Analytics dans le tableau de bord Cloudflare).
+  // Jeton Cloudflare Web Analytics (gratuit) pour compter les visites.
+  // Laisse vide si tu ne veux pas de statistiques.
   jetonStats: ""
 };
