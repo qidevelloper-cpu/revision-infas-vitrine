@@ -30,6 +30,7 @@
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"L'appli est-elle vraiment gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui, tu peux t'inscrire et réviser gratuitement. Des options Premium existent pour débloquer tous les sujets et toutes les explications."}},
   {"@type":"Question","name":"Pour quelles filières est l'appli ?","acceptedAnswer":{"@type":"Answer","text":"Pour les étudiants infirmiers (IDE) et sages-femmes (SF), de la Licence 1 à la Licence 3."}},
+  {"@type":"Question","name":"Où trouver les J de préparation au D.E ?","acceptedAnswer":{"@type":"Answer","text":"Sur la page Les J (revisioninfas.org/j/) : tous les J corrigés et expliqués, rangés par matière, qui s'ouvrent directement dans l'appli."}},
   {"@type":"Question","name":"Comment installer l'appli ?","acceptedAnswer":{"@type":"Answer","text":"Ouvre l'appli dans Chrome (Android) ou Safari (iPhone), puis choisis Ajouter à l'écran d'accueil."}}
  ]}
 ]}
@@ -425,6 +426,7 @@ footer a{color:var(--doux)}
   .barre-mobile{display:block}
 }
 </style>
+<link rel="stylesheet" href="j.css">
 </head>
 <body>
 <div class="progression" id="progression"></div>
@@ -433,7 +435,7 @@ footer a{color:var(--doux)}
 <header class="barre" id="barre">
   <div class="wrap">
     <a class="marque" href="#haut"><img src="img/logo.png" alt="" width="40" height="40">Révision INFAS</a>
-    <a class="btn btn-or js-appli" href="#">Ouvrir l'appli <span class="fl">→</span></a>
+    <span style="display:flex;align-items:center;gap:10px"><a class="j-lienbarre" href="j/">🎯 Les J</a><a class="btn btn-or js-appli" href="#">Ouvrir l'appli <span class="fl">→</span></a></span>
   </div>
 </header>
 
@@ -500,6 +502,19 @@ footer a{color:var(--doux)}
       <div class="chiffre"><b data-compte="25">0</b><span>cours et matières</span></div>
       <div class="chiffre"><b>L1 → L3</b><span>IDE · SF · IADE</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ LES J DE PRÉPARATION AU D.E (j.js : données liens-j.json de l'appli) ============ -->
+<section class="j-bloc" id="les-j">
+  <div class="wrap">
+    <div class="centre apparait">
+      <span class="sur-titre">🎯 Préparation D.E</span>
+      <h2>Les J de préparation au D.E</h2>
+      <p class="intro"><span data-j-total>77</span> sujets J corrigés et expliqués, rangés par matière. Touche une matière, puis un J : il s'ouvre directement dans l'appli.</p>
+    </div>
+    <div class="j-tuiles apparait"></div>
+    <div class="j-actions apparait"><a class="btn btn-or" href="j/">Voir tous les J <span class="fl">→</span></a></div>
   </div>
 </section>
 
@@ -709,6 +724,7 @@ footer a{color:var(--doux)}
       <h2>Tu te demandes peut-être…</h2>
     </div>
     <div class="faq">
+      <details class="apparait"><summary>Où trouver les J de préparation au D.E ?</summary><p>Tous les J corrigés et expliqués sont sur la page <a href="j/">🎯 Les J</a>, rangés par matière (infirmiers, sages-femmes et auxiliaires de santé). Touche un J : il s'ouvre directement dans l'appli. Tu peux aussi le partager à ta promo sur WhatsApp.</p></details>
       <details class="apparait"><summary>L'appli est-elle vraiment gratuite ?</summary><p>Oui, tu peux t'inscrire et réviser gratuitement. Des options Premium existent pour ceux qui veulent plus de contenus ; tu les découvres dans l'appli, sans obligation.</p></details>
       <details class="apparait"><summary>Les contenus suivent-ils les cours de l'INFAS ?</summary><p>Les quiz, résumés et explications sont construits à partir des cours de l'INFAS, filière par filière et année par année. Ils sont relus et mis à jour régulièrement.</p></details>
       <details class="apparait"><summary>Que faire si je trouve une erreur dans une question ?</summary><p>Sous chaque correction, touche « Signaler une erreur dans cette question ». Une équipe d'étudiants et de formateurs vérifie ton signalement, puis la question est corrigée pour tout le monde.</p></details>
@@ -1039,5 +1055,6 @@ function ouvrir(p){
 document.querySelectorAll(".onglet").forEach(function(o){ o.addEventListener("click", function(){ ouvrir(o.dataset.p); }); });
 if (/iPhone|iPad|iPod/.test(navigator.userAgent)) ouvrir("iphone");
 </script>
+<script src="j.js" defer></script>
 </body>
 </html>

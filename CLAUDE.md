@@ -32,6 +32,12 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
 - `mentions.html` : mentions légales et confidentialité (hébergeur indiqué : Vercel).
 - `video/presentation.mp4` : vidéo motion design de 30 s (recompressée en 720p, 1,9 Mo) + `apercu-video.jpg`.
 - `img/` : logo, image de partage WhatsApp/Facebook (`apercu-partage.jpg`, 1200×630), capture de correction.
+- **Les J de préparation au D.E** : `j.js` + `j.css` (communs), `j/index.html` (page revisioninfas.org/j/ : onglets IDE-SF / Auxiliaires,
+  recherche, une case par matière ; `/j/#aux` ouvre les auxiliaires). Sur l'accueil : bloc `#les-j` sous les chiffres (tuiles par matière →
+  fenêtre qui monte du bas avec les J), lien « 🎯 Les J » dans la barre du haut, question dans la FAQ. Chaque J : titre en majuscules,
+  bouton « Faire → » (lien `?sujet=` qui ouvre le sujet dans l'appli), « 📤 » (partage WhatsApp), badge « 🆕 » s'il a moins de 7 jours.
+  Données lues en direct dans `liens-j.json` de l'appli (écrit à chaque publication par `tools/liens_j.py` du dépôt des sources) ;
+  copie de secours `liens-j-secours.json` (à rafraîchir de temps en temps avec ce même fichier).
 - `robots.txt`, `sitemap.xml` : référencement Google (adresse revisioninfas.org).
 
 ## Structure de la page (de haut en bas)

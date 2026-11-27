@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les J de préparation au D.E — Révision INFAS</title>
+<meta name="description" content="Tous les J de préparation au D.E corrigés et expliqués (infirmiers, sages-femmes, auxiliaires de santé), rangés par matière. Touche un J : il s'ouvre directement dans l'appli Révision INFAS.">
+<meta name="author" content="Daniel Noufe">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://revisioninfas.org/j/">
+<meta name="theme-color" content="#0B3D2E">
+<link rel="icon" href="../img/logo.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="🎯 Les J de préparation au D.E — Révision INFAS">
+<meta property="og:description" content="Tous les J corrigés et expliqués, rangés par matière. Touche un J : il s'ouvre directement dans l'appli.">
+<meta property="og:url" content="https://revisioninfas.org/j/">
+<meta property="og:image" content="https://revisioninfas.org/img/apercu-partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert-nuit:#072A20;
+  --vert:#0B3D2E;
+  --vert-2:#11573F;
+  --turq:#2BB39A;
+  --menthe:#DDF3EC;
+  --or:#F4B63F;
+  --or-fonce:#D99A1E;
+  --bleu:#2563EB;
+  --creme:#F6F3EC;
+  --carte:#FFFFFF;
+  --encre:#13221D;
+  --doux:#5A6B65;
+  --ligne:#E3DED2;
+  --ombre:0 18px 50px -20px rgba(7,42,32,.35);
+  --r:22px;
+  --font:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --creme:#0C1513;
+    --carte:#14211D;
+    --encre:#EEF3F1;
+    --doux:#A3B3AD;
+    --ligne:#22332E;
+    --menthe:#143A30;
+    --ombre:0 18px 50px -20px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--creme);color:var(--encre);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:84px 0}
+.sur-titre{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-2)}
+@media (prefers-color-scheme:dark){.sur-titre{color:var(--turq)}}
+h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:10px 0 14px}
+.intro{color:var(--doux);font-size:1.08rem;max-width:620px}
+.centre{text-align:center}.centre .intro{margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;border-radius:999px;padding:16px 28px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn-or{background:linear-gradient(180deg,#FFCB5C,var(--or));color:#2B1B00;box-shadow:0 10px 30px -8px rgba(244,182,63,.75),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn-or:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(244,182,63,.9),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn-or:active{transform:translateY(1px)}
+.btn-respire{animation:respire 2.8s ease-in-out infinite}
+@keyframes respire{0%,100%{box-shadow:0 10px 30px -8px rgba(244,182,63,.75),0 0 0 0 rgba(244,182,63,.45),inset 0 -3px 0 rgba(0,0,0,.12)}50%{box-shadow:0 10px 30px -8px rgba(244,182,63,.75),0 0 0 12px rgba(244,182,63,0),inset 0 -3px 0 rgba(0,0,0,.12)}}
+.btn-clair{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-clair:hover{background:rgba(255,255,255,.18)}
+.btn .fl{transition:transform .2s}.btn:hover .fl{transform:translateX(4px)}
+.tete{background:var(--vert);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:1.05rem}
+.marque img{width:36px;height:36px;border-radius:10px}
+.tete .btn{padding:9px 16px;font-size:.9rem}
+main{padding:30px 0 60px}
+main h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin:8px 0 10px}
+.pied{text-align:center;color:var(--doux);font-size:.9rem;padding:10px 0 40px}
+.pied a{font-weight:700}
+</style>
+<link rel="stylesheet" href="../j.css">
+</head>
+<body>
+<header class="tete">
+  <div class="wrap">
+    <a class="marque" href="../"><img src="../img/logo.png" alt="" width="36" height="36">Révision INFAS</a>
+    <a class="btn btn-or js-appli" href="https://qidevelloper-cpu.github.io/daniel-noufe-revision-infas/">Ouvrir l'appli <span class="fl">→</span></a>
+  </div>
+</header>
+<main id="page-j">
+  <div class="wrap" style="max-width:760px">
+    <span class="sur-titre">🎯 Préparation D.E</span>
+    <h1>Tous les J corrigés et expliqués</h1>
+    <p class="intro"><span data-j-total>77</span> sujets J, rangés par matière. Touche un J : il s'ouvre directement dans l'appli. 📤 pour le partager à ta promo.</p>
+    <div class="j-onglets" role="tablist"></div>
+    <input class="j-cherche" type="search" placeholder="🔎 Chercher un J (ex. « J7 pédiatrie »)" aria-label="Chercher un J">
+    <div class="j-mats"><p class="j-vide">Chargement des J…</p></div>
+  </div>
+</main>
+<p class="pied"><a href="../">← Retour à l'accueil</a> · Créé par Daniel Noufe · INFAS</p>
+<script src="../config.js"></script>
+<script>
+window.J_RACINE = "../";
+(function(){ var R = window.REGLAGES || {}, a = (R.adresseAppli || "").trim();
+  if (a) document.querySelectorAll(".js-appli").forEach(function(el){ el.href = a; }); })();
+</script>
+<script src="../j.js"></script>
+</body>
+</html>

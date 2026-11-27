@@ -1,0 +1,69 @@
+/* ===== LES J DE PRÉPARATION AU D.E (accueil + page /j/) — utilise les couleurs de index.html (--vert, --or…) ===== */
+.j-bloc{background:radial-gradient(120% 80% at 100% 0,rgba(43,179,154,.18),transparent 60%),var(--vert);color:#fff}
+.j-bloc .sur-titre{color:var(--or)}
+.j-bloc h2{color:#fff;text-transform:uppercase}
+.j-bloc .intro{color:#CFE7DE}
+.j-tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.j-tuile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:#fff;background:var(--vert-2);
+  border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.j-tuile:hover,.j-tuile:focus-visible{transform:translateY(-2px);background:#146A4C}
+.j-tuile b{font-weight:900;font-size:1rem;line-height:1.2}
+.j-tuile .j-emo{font-size:1.7rem;line-height:1}
+.j-nb{color:var(--or);font-weight:800;font-size:.88rem}
+.j-aux{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;background:var(--vert-nuit)}
+.j-aux > span:not(.j-emo):not(.j-pastille){display:flex;flex-direction:column}
+.j-pastille{position:absolute;top:10px;right:10px;background:var(--or);color:#2B1B00;font-weight:900;font-size:.72rem;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.j-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.j-actions .btn{min-width:min(320px,100%)}
+
+/* ligne d'un sujet */
+.j-suj{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--ligne)}
+.j-txt{flex:1;min-width:0}
+.j-t{font-weight:800;font-size:.95rem;text-transform:uppercase;line-height:1.25;overflow-wrap:anywhere}
+.j-n{color:var(--doux);font-size:.84rem}
+.j-id{color:#D63A2F;font-weight:900}
+.j-note{color:var(--doux);font-weight:700}
+.j-new{font-size:.9em}
+.j-go{flex:none;background:linear-gradient(180deg,#FFCB5C,var(--or));color:#2B1B00;font-weight:800;border-radius:999px;padding:9px 14px;font-size:.88rem;text-decoration:none;white-space:nowrap}
+.j-part{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--menthe);text-decoration:none;font-size:1rem}
+@media (prefers-color-scheme:dark){.j-id{color:#FF7A6E}}
+
+/* fenêtre par matière (monte du bas) */
+.j-fond{position:fixed;inset:0;z-index:80;background:rgba(7,20,16,0);transition:background .25s;display:flex;align-items:flex-end;justify-content:center}
+.j-fond.ouvert{background:rgba(7,20,16,.55)}
+.j-feuille{position:relative;width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--carte);color:var(--encre);
+  border-radius:26px 26px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.3);transform:translateY(100%);transition:transform .26s ease;padding-bottom:env(safe-area-inset-bottom)}
+.j-fond.ouvert .j-feuille{transform:none}
+.j-poignee{width:44px;height:5px;border-radius:9px;background:var(--ligne);margin:10px auto 4px}
+.j-fermer{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--menthe);color:var(--encre);font:inherit;font-weight:900;cursor:pointer}
+.j-ftete{padding:6px 16px 12px}
+.j-sur{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--vert-2)}
+@media (prefers-color-scheme:dark){.j-sur{color:var(--turq)}}
+.j-ftete h3{font-size:1.45rem;font-weight:900;margin-top:4px;padding-right:40px}
+.j-feuille .j-liste{overflow:auto;overscroll-behavior:contain}
+.j-tous{display:block;text-align:center;margin:10px 16px 14px;padding:14px;border-radius:999px;background:var(--vert);color:#fff;font-weight:800;text-decoration:none}
+
+/* page /j/ */
+.j-onglets{display:flex;gap:4px;background:var(--carte);border:1px solid var(--ligne);border-radius:999px;padding:4px;margin:22px 0 12px}
+.j-onglets button{flex:1;font:inherit;font-weight:800;font-size:.95rem;border:0;background:none;color:var(--encre);border-radius:999px;padding:11px 8px;cursor:pointer}
+.j-onglets button[aria-selected="true"]{background:var(--vert);color:#fff}
+.j-cherche{width:100%;font:inherit;font-size:1rem;padding:14px 16px;border-radius:14px;border:1px solid var(--ligne);background:var(--carte);color:var(--encre);margin-bottom:12px}
+.j-mat{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.j-mtete{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--encre);background:none;border:0;padding:16px;cursor:pointer;text-align:left}
+.j-mtete b{font-weight:900;font-size:1.05rem}
+.j-mtete .j-emo{font-size:1.5rem}
+.j-mtete .j-pastille{position:static}
+.j-compte{margin-left:auto;background:var(--menthe);color:var(--vert-2);font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media (prefers-color-scheme:dark){.j-compte{color:var(--turq)}}
+.j-plus{display:block;width:100%;font:inherit;font-weight:800;color:var(--vert-2);background:none;border:0;border-top:1px solid var(--ligne);padding:12px 16px;text-align:left;cursor:pointer}
+@media (prefers-color-scheme:dark){.j-plus{color:var(--turq)}}
+.j-vide{color:var(--doux);padding:20px 4px}
+.j-lienbarre{color:#fff;font-weight:800;text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+
+@media (max-width:760px){
+  .j-tuiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .j-tuile{padding:14px}
+  .j-suj{padding:11px 14px;gap:8px}
+  .j-go{padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.j-feuille,.j-fond,.j-tuile{transition:none}}
