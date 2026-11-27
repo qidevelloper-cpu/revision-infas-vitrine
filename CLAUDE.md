@@ -38,6 +38,9 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
   bouton « Faire → » (lien `?sujet=` qui ouvre le sujet dans l'appli), « 📤 » (partage WhatsApp), badge « 🆕 » s'il a moins de 7 jours.
   Données lues en direct dans `liens-j.json` de l'appli (écrit à chaque publication par `tools/liens_j.py` du dépôt des sources) ;
   copie de secours `liens-j-secours.json` (à rafraîchir de temps en temps avec ce même fichier).
+- **Comptage des arrivées dans l'appli** : tous les liens vers l'appli portent `?src=vitrine&via=…`
+  (`barre`, `haut`, `installer`, `final`, `barre-mobile` via `lienAppli()` dans index.html ; `accueil-j`, `page-j`, `partage-j` dans j.js).
+  L'appli enregistre un événement « arrivee_vitrine » ; le tableau de bord l'affiche dans la carte « 🌐 Venus de la vitrine ».
 - `robots.txt`, `sitemap.xml` : référencement Google (adresse revisioninfas.org).
 
 ## Structure de la page (de haut en bas)
@@ -72,5 +75,5 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
 - Respect de « réduire les animations » du téléphone (tout s'affiche sans effet).
 
 ## Idées non faites
-- Compteur de clics sur « Ouvrir Révision INFAS » (Vercel Web Analytics peut compter les visites).
+- Statistiques de visites de la vitrine elle-même : Vercel › Analytics (à activer par Daniel).
 - Témoignages d'étudiants quand Daniel en aura.

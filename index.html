@@ -857,7 +857,12 @@ fetch(ADRESSE_APPLI + "version.json", {cache:"no-store"}).then(function(r){ retu
   if (ordre.length) afficherMaj(ordre.map(function(d){ return {date:d, notes:parJour[d].slice(0, 4)}; }));
 }).catch(function(){});
 
-document.querySelectorAll(".js-appli").forEach(function(a){ a.href = ADRESSE_APPLI; });
+/* Chaque bouton porte ?src=vitrine&via=… : l'appli compte les arrivées depuis la vitrine (tableau de bord › « Venus de la vitrine ») */
+function lienAppli(via){ return ADRESSE_APPLI + (ADRESSE_APPLI.indexOf("?") < 0 ? "?" : "&") + "src=vitrine&via=" + encodeURIComponent(via); }
+document.querySelectorAll(".js-appli").forEach(function(a){
+  var z = a.closest("#barre-mobile, header, section[id], section"), via = a.dataset.via || (z && (z.id || z.className.split(" ")[0])) || "bouton";
+  a.href = lienAppli(via);
+});
 document.getElementById("annee").textContent = new Date().getFullYear();
 
 /* Compte à rebours avant le D.E (masqué une fois la date passée) */

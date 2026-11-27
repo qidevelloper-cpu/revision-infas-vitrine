@@ -107,7 +107,8 @@ main h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;font-weight:900;lett
 <script>
 window.J_RACINE = "../";
 (function(){ var R = window.REGLAGES || {}, a = (R.adresseAppli || "").trim();
-  if (a) document.querySelectorAll(".js-appli").forEach(function(el){ el.href = a; }); })();
+  a = a || "https://qidevelloper-cpu.github.io/daniel-noufe-revision-infas/";
+  document.querySelectorAll(".js-appli").forEach(function(el){ el.href = a + (a.indexOf("?") < 0 ? "?" : "&") + "src=vitrine&via=page-j"; }); })();
 </script>
 <script src="../j.js"></script>
 </body>

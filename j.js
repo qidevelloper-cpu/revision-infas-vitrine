@@ -12,7 +12,10 @@
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function sansAccent(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
-  function lien(s, base){ return (base && s.l.indexOf(base) === 0) ? APPLI + s.l.slice(base.length) : s.l; }
+  var VIA = document.getElementById("page-j") ? "page-j" : "accueil-j";
+  /* lien du J vers l'appli, marqué ?src=vitrine&via=… (compté au tableau de bord) ; le lien partagé sur WhatsApp : via=partage-j */
+  function lien(s, base, via){ var u = (base && s.l.indexOf(base) === 0) ? APPLI + s.l.slice(base.length) : s.l;
+    return u + (u.indexOf("?") < 0 ? "?" : "&") + "src=vitrine&via=" + (via || VIA); }
   function estNouveau(s){ if (!s.d) return false; var j = (Date.now() - new Date(s.d + "T12:00:00").getTime()) / 864e5; return j >= -1 && j < NOUVEAU_JOURS; }
   /* titre court dans une matière : « J PÉDIATRIE · PRÉPA D.E J7 (SF3) » → « J7 (SF3) » ; mentions « identiques » en rouge */
   function titreHTML(s, mat){
@@ -34,15 +37,15 @@
     window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
   }
   function ligne(s, base, mat){
-    var url = lien(s, base);
+    var url = lien(s, base), urlp = lien(s, base, "partage-j");
     return '<div class="j-suj"><div class="j-txt"><div class="j-t">' + (estNouveau(s) ? '<span class="j-new">🆕</span> ' : "") + titreHTML(s, mat) +
       '</div><div class="j-n">' + s.n + ' questions</div></div>' +
-      '<a class="j-part" href="https://wa.me/?text=' + encodeURIComponent(msgPartage(s, url)) + '" target="_blank" rel="noopener" data-part aria-label="Partager ' + esc(s.t) + ' sur WhatsApp">📤</a>' +
+      '<a class="j-part" href="https://wa.me/?text=' + encodeURIComponent(msgPartage(s, urlp)) + '" target="_blank" rel="noopener" data-part aria-label="Partager ' + esc(s.t) + ' sur WhatsApp">📤</a>' +
       '<a class="j-go" href="' + esc(url) + '" target="_blank" rel="noopener">Faire →</a></div>';
   }
   function brancherPartage(racine, sujets, base){
     racine.querySelectorAll("[data-part]").forEach(function(a, i){
-      a.addEventListener("click", function(e){ if (!navigator.share) return; e.preventDefault(); partager(sujets[i], lien(sujets[i], base)); });
+      a.addEventListener("click", function(e){ if (!navigator.share) return; e.preventDefault(); partager(sujets[i], lien(sujets[i], base, "partage-j")); });
     });
   }
   function nbSujets(g){ return g.matieres.reduce(function(n, m){ return n + m.sujets.length; }, 0); }
