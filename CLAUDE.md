@@ -38,6 +38,10 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
   bouton « Faire → » (lien `?sujet=` qui ouvre le sujet dans l'appli), « 📤 » (partage WhatsApp), badge « 🆕 » s'il a moins de 7 jours.
   Données lues en direct dans `liens-j.json` de l'appli (écrit à chaque publication par `tools/liens_j.py` du dépôt des sources) ;
   copie de secours `liens-j-secours.json` (à rafraîchir de temps en temps avec ce même fichier).
+- **Affiches des J** : `affiches/index.html` + `affiches/img/<matière>.jpg` (page revisioninfas.org/affiches/) : une affiche par matière
+  (Médecine, Chirurgie, Pédiatrie, Santé publique, Gynéco, SSR / PF, Auxiliaires), puis ses liens de compo J1 à J10. « 📤 Partager l'affiche + la liste »
+  envoie l'image et le message WhatsApp (titre en gras, `*…*`) par le partage du téléphone ; sinon WhatsApp avec le texte seul.
+  Liens marqués `via=affiches` (page) et `via=partage-affiches` (message). Les listes sont écrites dans la page : à refaire quand des liens changent.
 - **Comptage des arrivées dans l'appli** : tous les liens vers l'appli portent `?src=vitrine&via=…`
   (`barre`, `haut`, `installer`, `final`, `barre-mobile` via `lienAppli()` dans index.html ; `accueil-j`, `page-j`, `partage-j` dans j.js).
   L'appli enregistre un événement « arrivee_vitrine » ; le tableau de bord l'affiche dans la carte « 🌐 Venus de la vitrine ».
