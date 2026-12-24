@@ -31,12 +31,6 @@ var REGLAGES = {
   // L'adresse de l'appli : tous les boutons « Ouvrir Révision INFAS » y mènent.
   adresseAppli: "https://qidevelloper-cpu.github.io/daniel-noufe-revision-infas/",
 
-  /* ---------- Examen ---------- */
-
-  // Nom et date de l'examen pour le compte à rebours (date au format AAAA-MM-JJ).
-  nomExamen: "D.E 2026",
-  dateExamen: "2026-12-12",
-
   /* ---------- Partage ---------- */
 
   // Message envoyé avec le bouton « Partager à ma promo » (le lien du site est ajouté à la fin).

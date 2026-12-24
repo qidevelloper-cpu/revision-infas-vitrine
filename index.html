@@ -28,7 +28,7 @@
  {"@type":"WebSite","name":"Révision INFAS","url":"https://revisioninfas.org/","inLanguage":"fr"},
  {"@type":"WebApplication","name":"Révision INFAS","url":"https://qidevelloper-cpu.github.io/daniel-noufe-revision-infas/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, navigateur web","inLanguage":"fr","author":{"@type":"Person","name":"Daniel Noufe"},"description":"Application de révision du D.E pour les étudiants infirmiers et sages-femmes de l'INFAS : quiz corrigés et expliqués, résumés, flashcards et programme de révision.","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"}},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"L'appli est-elle vraiment gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui, tu peux t'inscrire et réviser gratuitement. Des options Premium existent pour débloquer tous les sujets et toutes les explications."}},
+  {"@type":"Question","name":"L'appli est-elle vraiment gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui, tu peux commencer à réviser gratuitement, sans compte. Des options Premium existent pour débloquer tous les sujets et toutes les explications."}},
   {"@type":"Question","name":"Pour quelles filières est l'appli ?","acceptedAnswer":{"@type":"Answer","text":"Pour les étudiants infirmiers (IDE) et sages-femmes (SF), de la Licence 1 à la Licence 3."}},
   {"@type":"Question","name":"Où trouver les J de préparation au D.E ?","acceptedAnswer":{"@type":"Answer","text":"Sur la page Les J (revisioninfas.org/j/) : tous les J corrigés et expliqués, rangés par matière, qui s'ouvrent directement dans l'appli."}},
   {"@type":"Question","name":"Comment installer l'appli ?","acceptedAnswer":{"@type":"Answer","text":"Ouvre l'appli dans Chrome (Android) ou Safari (iPhone), puis choisis Ajouter à l'écran d'accueil."}}
@@ -117,8 +117,6 @@ h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px}
 .confiance{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:rgba(255,255,255,.8);font-size:.95rem;font-weight:500}
 .confiance span{display:inline-flex;align-items:center;gap:6px}
-.compte{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-weight:600;font-size:.95rem}
-.compte .j{background:var(--or);color:#2B1B00;font-weight:900;border-radius:999px;padding:4px 12px}
 
 /* ---------- Téléphone ---------- */
 .tel{position:relative;width:min(300px,78vw);aspect-ratio:9/19.2;margin-inline:auto;border-radius:44px;padding:11px;background:linear-gradient(145deg,#2a2f2e,#0b0d0d);box-shadow:0 40px 80px -30px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.08)}
@@ -128,7 +126,7 @@ h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-
 .tel .ecran img{width:100%;height:auto}
 .hero .tel{transform:rotate(3deg);animation:flotte 6s ease-in-out infinite}
 @keyframes flotte{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-10px)}}
-.puce{position:absolute;z-index:4;background:#fff;color:var(--encre);border-radius:16px;padding:10px 14px;font-weight:700;font-size:.9rem;box-shadow:0 14px 34px -10px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.puce{position:absolute;z-index:4;background:#fff;color:#12201B;border-radius:16px;padding:10px 14px;font-weight:700;font-size:.9rem;box-shadow:0 14px 34px -10px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .puce small{display:block;font-weight:500;color:#5A6B65;font-size:.75rem}
 .p1{left:-34px;top:22%;animation:flotte2 5s ease-in-out infinite}
 .p2{right:-30px;top:52%;animation:flotte2 5.5s ease-in-out infinite .8s}
@@ -199,11 +197,9 @@ h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-
 .offre ul{list-style:none;display:grid;gap:10px}
 .offre li{display:flex;gap:10px}
 .offre li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;background:var(--menthe);color:var(--vert-2);margin-top:2px}
+@media (prefers-color-scheme:dark){.offre .tag,.offre li::before{color:var(--turq)}.offre.premium .tag{color:#FFD27A}}
 .offre.premium li::before{background:var(--or);color:#2B1B00}
 .paiement{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center;font-size:.9rem;color:rgba(255,255,255,.8)}
-.mm{font-weight:800;border-radius:10px;padding:6px 12px;font-size:.9rem}
-.mm.om{background:#FF7900;color:#000}
-.mm.wv{background:#1DC4FF;color:#06243A}
 
 /* ---------- Installation ---------- */
 .install{background:var(--carte);border:1px solid var(--ligne);border-radius:28px;padding:36px;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -226,6 +222,7 @@ h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-
 .faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:1.05rem;padding:20px 30px 20px 0;position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:500;color:var(--vert-2);transition:transform .2s}
+@media (prefers-color-scheme:dark){.faq summary::after{color:var(--turq)}}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq details p{color:var(--doux);padding-bottom:20px}
 
@@ -397,7 +394,7 @@ footer a{color:var(--doux)}
   .hero .signature,.hero h1{order:-2}
   .hero-video{order:-1;margin:22px 0 4px;min-width:0}
   .hero-video .puce{display:none}
-  .hero .signature,.hero .compte{justify-self:center}
+  .hero .signature{justify-self:center}
   .hero .sous{margin-top:20px}
   .segs{justify-content:center}
 }
@@ -470,10 +467,9 @@ footer a{color:var(--doux)}
       </div>
       <div class="confiance ent" style="--d:1.85s">
         <span>✅ Gratuit pour commencer</span>
-        <span>🔐 Connexion Google en un geste</span>
+        <span>🔓 Pas besoin de compte</span>
         <span>📱 Pensé pour le téléphone</span>
       </div>
-      <div class="compte ent" id="compte" style="--d:2.05s" hidden><span class="j" id="compte-j">J-0</span> <span id="compte-txt">avant le D.E 2026 · 12 décembre</span></div>
     </div>
 
     <div class="hero-video" id="hero-tel">
@@ -598,7 +594,7 @@ footer a{color:var(--doux)}
     </div>
     <div class="etapes" id="etapes">
       <div class="ligne-etapes" aria-hidden="true"><span></span></div>
-      <div class="etape apparait"><h3>Connecte-toi</h3><p>Avec ton compte Google, en un seul geste. Pas de mot de passe à retenir.</p></div>
+      <div class="etape apparait"><h3>Ouvre l'appli</h3><p>Écris ton prénom et commence. Pas besoin de compte, ni de mot de passe.</p></div>
       <div class="etape apparait"><h3>Choisis ta filière et ton année</h3><p>IDE, SF ou IADE, de la L1 à la L3. Tes cours s'affichent aussitôt.</p></div>
       <div class="etape apparait"><h3>Révise à ton rythme</h3><p>Quiz, résumés, flashcards : ta progression est enregistrée à chaque réponse.</p></div>
     </div>
@@ -638,7 +634,7 @@ footer a{color:var(--doux)}
           <li>Des questions et des explications gratuites chaque jour</li>
           <li>Ton programme de révision et ta progression</li>
           <li>Installation sur ton téléphone</li>
-          <li>Connexion Google en un geste</li>
+          <li>Pas besoin de compte pour commencer</li>
         </ul>
       </div>
       <div class="offre premium apparait">
@@ -652,7 +648,7 @@ footer a{color:var(--doux)}
           <li>Ton suivi détaillé et « Mes notes »</li>
           <li>« Refaire mes erreurs » pour revoir tes points faibles</li>
         </ul>
-        <div class="paiement">Paiement dans l'appli : <span class="mm om">Orange Money</span><span class="mm wv">Wave</span></div>
+        <div class="paiement">Pour l'activer, demande ton code à l'administrateur sur WhatsApp.</div>
       </div>
     </div>
   </div>
@@ -725,12 +721,12 @@ footer a{color:var(--doux)}
     </div>
     <div class="faq">
       <details class="apparait"><summary>Où trouver les J de préparation au D.E ?</summary><p>Tous les J corrigés et expliqués sont sur la page <a href="j/">🎯 Les J</a>, rangés par matière (infirmiers, sages-femmes et auxiliaires de santé). Touche un J : il s'ouvre directement dans l'appli. Tu peux aussi le partager à ta promo sur WhatsApp.</p></details>
-      <details class="apparait"><summary>L'appli est-elle vraiment gratuite ?</summary><p>Oui, tu peux t'inscrire et réviser gratuitement. Des options Premium existent pour ceux qui veulent plus de contenus ; tu les découvres dans l'appli, sans obligation.</p></details>
+      <details class="apparait"><summary>L'appli est-elle vraiment gratuite ?</summary><p>Oui, tu peux commencer à réviser gratuitement, sans compte. Des options Premium existent pour ceux qui veulent plus de contenus ; tu les découvres dans l'appli, sans obligation.</p></details>
       <details class="apparait"><summary>Les contenus suivent-ils les cours de l'INFAS ?</summary><p>Les quiz, résumés et explications sont construits à partir des cours de l'INFAS, filière par filière et année par année. Ils sont relus et mis à jour régulièrement.</p></details>
       <details class="apparait"><summary>Que faire si je trouve une erreur dans une question ?</summary><p>Sous chaque correction, touche « Signaler une erreur dans cette question ». Une équipe d'étudiants et de formateurs vérifie ton signalement, puis la question est corrigée pour tout le monde.</p></details>
-      <details class="apparait"><summary>Est-ce que ça marche avec peu de connexion ?</summary><p>L'appli est légère et garde ce que tu as déjà ouvert sur ton téléphone. Une connexion reste utile pour te connecter et recevoir les nouveautés.</p></details>
+      <details class="apparait"><summary>Est-ce que ça marche avec peu de connexion ?</summary><p>L'appli est légère et garde ce que tu as déjà ouvert sur ton téléphone. Internet reste utile pour ouvrir un nouveau cours et recevoir les nouveautés.</p></details>
       <details class="apparait"><summary>Ma progression est-elle enregistrée ?</summary><p>Oui. Tes réponses, tes niveaux et ta série de jours sont enregistrés à chaque question.</p></details>
-      <details class="apparait"><summary>Comment passer en Premium ?</summary><p>Directement dans l'appli, avec le bouton « Passer Premium ». Tu paies par Orange Money ou Wave, et ton accès s'active dès que le paiement est confirmé. Si tu as reçu un code d'activation, tu peux aussi l'entrer dans ton compte.</p></details>
+      <details class="apparait"><summary>Comment passer en Premium ?</summary><p>Dans l'appli, choisis ton pass, puis écris à l'administrateur sur WhatsApp pour obtenir ton code. Entre ce code dans l'appli : ton accès s'ouvre aussitôt.</p></details>
       <details class="apparait"><summary>Comment contacter l'administrateur ?</summary><p>Par WhatsApp, avec le bouton vert en bas de l'écran ou la rubrique « Rejoins la communauté ». Tu peux aussi suivre la chaîne pour recevoir les nouveautés.</p></details>
     </div>
   </div>
@@ -786,8 +782,6 @@ var R = window.REGLAGES || {};
 function reglage(cle, secours){ return (typeof R[cle] === "string") ? R[cle].trim() : secours; }
 var ADRESSE_APPLI = reglage("adresseAppli", "https://qidevelloper-cpu.github.io/daniel-noufe-revision-infas/");
 if (ADRESSE_APPLI && ADRESSE_APPLI.slice(-1) !== "/" && !/\.html?$/.test(ADRESSE_APPLI)) ADRESSE_APPLI += "/";
-var DATE_DE = reglage("dateExamen", "2026-12-12");
-var NOM_DE = reglage("nomExamen", "D.E 2026");
 /* Liens WhatsApp */
 var numeroWA = reglage("numeroWhatsApp", "").replace(/[^0-9]/g, "");
 if (/^0\d{9}$/.test(numeroWA)) numeroWA = "225" + numeroWA;
@@ -864,16 +858,6 @@ document.querySelectorAll(".js-appli").forEach(function(a){
   a.href = lienAppli(via);
 });
 document.getElementById("annee").textContent = new Date().getFullYear();
-
-/* Compte à rebours avant le D.E (masqué une fois la date passée) */
-(function(){
-  var j = Math.ceil((new Date(DATE_DE + "T08:00:00") - new Date()) / 86400000);
-  if (j > 0 && j < 400) {
-    document.getElementById("compte-j").textContent = "J-" + j;
-    document.getElementById("compte-txt").textContent = "avant le " + NOM_DE + " · " + new Date(DATE_DE + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long"});
-    document.getElementById("compte").hidden = false;
-  }
-})();
 
 /* ===== En-tête : texte qui se déroule mot par mot (mots-clés en doré) ===== */
 (function(){
