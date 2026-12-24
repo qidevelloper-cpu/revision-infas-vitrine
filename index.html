@@ -243,9 +243,23 @@ footer .sig b{color:var(--bleu)}
 footer a{color:var(--doux)}
 
 /* ---------- Barre fixe mobile ---------- */
-.barre-mobile{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;transform:translateY(140%);transition:transform .35s}
+.barre-mobile{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:0 12px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s;pointer-events:none}
 .barre-mobile.visible{transform:none}
-.barre-mobile .btn{width:100%;padding:16px}
+.barre-mobile .deux{display:flex;gap:12px;pointer-events:auto}
+.barre-mobile .btn{flex:1;min-width:0;min-height:60px;padding:8px 12px;gap:8px;font-weight:900;white-space:nowrap;font-size:min(1.12rem,4.4vw)}
+#installer .js-telecharger{white-space:nowrap;font-weight:900}
+.barre-mobile .btn svg{flex:none}
+.wa-barre{flex:none;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.55)}
+.wa-barre svg{width:33px;height:33px}
+.barre-mobile .appuie{display:flex;align-items:flex-start;justify-content:center;gap:6px;color:#FFD27A;font-weight:800;line-height:1.2;text-align:center;overflow:hidden;max-height:66px;transition:max-height .3s,opacity .3s}
+.barre-mobile .appuie span{padding-top:4px}
+.barre-mobile .appuie svg{animation:montre 1.1s ease-in-out infinite}@keyframes montre{50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.barre-mobile .appuie svg{animation:none}}
+/* le fond foncé et la flèche accompagnent l'en-tête, puis laissent la place à la page */
+.barre-mobile::before{content:"";position:absolute;inset:-14px 0 0;z-index:-1;background:linear-gradient(180deg,rgba(7,42,32,0),var(--vert-nuit) 16%);transition:opacity .3s}
+.barre-mobile.lue::before{opacity:0}
+.barre-mobile.lue .appuie{max-height:0;opacity:0}
+.sur-tel{display:none}
 
 /* ---------- Apparition au défilement ---------- */
 .apparait{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -405,7 +419,8 @@ footer a{color:var(--doux)}
   .chiffre:nth-child(2){border-right:0}
   .chiffre:nth-child(-n+2){border-bottom:1px solid var(--ligne)}
   .grille-atouts,.etapes,.prog,.offres,.commu{grid-template-columns:1fr}
-  .wa-flottant{bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:52px;right:14px}
+  .wa-flottant,.sur-ordi{display:none!important}
+  .sur-tel{display:inline}
   .final .actions-final .btn{width:100%}
   .etapes{gap:30px}
   .video-sec{padding:64px 0 24px}
@@ -421,6 +436,8 @@ footer a{color:var(--doux)}
   .p1{left:-8px}.p2{right:-8px}.p3{left:4px}
   .puce{font-size:.8rem;padding:8px 11px}
   .barre-mobile{display:block}
+  #installer .js-telecharger{padding:16px 18px;gap:8px;font-size:min(1.05rem,4.3vw)}
+  .hero .actions .btn-or{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none;animation:none}
 }
 </style>
 <link rel="stylesheet" href="j.css">
@@ -446,8 +463,8 @@ footer a{color:var(--doux)}
       <p class="sous" id="sous-titre">L'appli de révision des étudiants infirmiers et sages-femmes de l'INFAS : des milliers de questions corrigées et expliquées, des résumés, des flashcards et un programme qui t'accompagne jusqu'à l'examen.</p>
       <p class="tape ent" style="--d:1s" aria-hidden="true">📚 Aujourd'hui, je révise <b id="tape-mot"></b><span class="caret"></span></p>
       <div class="actions ent" style="--d:1.3s">
-        <a class="btn btn-or btn-respire js-appli" href="#">Ouvrir Révision INFAS <span class="fl">→</span></a>
-        <a class="btn btn-clair" href="#installer">📲 L'installer sur mon téléphone</a>
+        <a class="btn btn-or btn-respire js-appli" href="#"><span class="sur-ordi">Ouvrir Révision INFAS</span><span class="sur-tel">Ouvrir sans installer</span> <span class="fl">→</span></a>
+        <a class="btn btn-clair sur-ordi" href="#installer">📲 L'installer sur mon téléphone</a>
       </div>
       <div class="parcours ent" id="parcours" style="--d:1.6s">
         <div class="lab">Choisis ton parcours</div>
@@ -475,7 +492,7 @@ footer a{color:var(--doux)}
     <div class="hero-video" id="hero-tel">
       <div class="ent-droite" style="--d:.45s">
         <div class="cadre-video" id="cadre-video">
-          <video id="video-pres" src="video/presentation.mp4" poster="video/apercu-video.jpg" muted loop playsinline autoplay preload="auto" aria-label="Vidéo de présentation de l'appli Révision INFAS"></video>
+          <video id="video-pres" src="video/presentation.mp4?v=2" poster="video/apercu-video.jpg" muted loop playsinline autoplay preload="auto" aria-label="Vidéo de présentation de l'appli Révision INFAS"></video>
           <div class="ctrl-video">
             <button type="button" id="btn-son" class="btn-video">🔇 Activer le son</button>
             <button type="button" id="btn-lecture" class="btn-video" aria-label="Pause">❚❚</button>
@@ -668,17 +685,17 @@ footer a{color:var(--doux)}
         <button class="onglet" role="tab" aria-selected="false" data-p="iphone">🍎 iPhone</button>
       </div>
       <div class="panneau actif" id="p-android">
-        <div class="pas"><span class="n">ÉTAPE 1</span><b>Ouvre l'appli</b><p>Touche le bouton <span class="kbd">Ouvrir Révision INFAS</span> depuis Chrome.</p></div>
-        <div class="pas"><span class="n">ÉTAPE 2</span><b>Ouvre le menu</b><p>Touche les trois points <span class="kbd">⋮</span> en haut à droite de Chrome.</p></div>
-        <div class="pas"><span class="n">ÉTAPE 3</span><b>Installe</b><p>Choisis <span class="kbd">Installer l'application</span> ou <span class="kbd">Ajouter à l'écran d'accueil</span>.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 1</span><b>Ouvre l'appli</b><p>Touche <span class="kbd">Télécharger l'application</span> depuis Chrome.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 2</span><b>Touche « Installer maintenant »</b><p>Sinon : les trois points <span class="kbd">⋮</span> en haut à droite de Chrome, puis <span class="kbd">Installer l'application</span>.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 3</span><b>Confirme</b><p>Touche <span class="kbd">Installer</span> : l'icône arrive sur ton écran d'accueil.</p></div>
       </div>
       <div class="panneau" id="p-iphone">
-        <div class="pas"><span class="n">ÉTAPE 1</span><b>Ouvre l'appli dans Safari</b><p>Touche le bouton <span class="kbd">Ouvrir Révision INFAS</span>.</p></div>
-        <div class="pas"><span class="n">ÉTAPE 2</span><b>Touche Partager</b><p>Le carré avec une flèche <span class="kbd">⬆︎</span>, en bas de l'écran.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 1</span><b>Ouvre l'appli dans Safari</b><p>Touche <span class="kbd">Télécharger l'application</span>.</p></div>
+        <div class="pas"><span class="n">ÉTAPE 2</span><b>Touche Partager</b><p>Le carré avec une flèche <span class="kbd">⬆︎</span>. Sur un iPhone récent, touche d'abord <span class="kbd">•••</span> en bas à droite.</p></div>
         <div class="pas"><span class="n">ÉTAPE 3</span><b>Ajoute-la</b><p>Choisis <span class="kbd">Sur l'écran d'accueil</span>, puis <span class="kbd">Ajouter</span>.</p></div>
       </div>
       <div style="grid-column:1/-1;text-align:center">
-        <a class="btn btn-or js-appli" href="#">Ouvrir Révision INFAS <span class="fl">→</span></a>
+        <a class="btn btn-or js-appli js-telecharger" data-via="installer" href="#"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg> Télécharger l'application</a>
       </div>
     </div>
   </div>
@@ -770,8 +787,13 @@ footer a{color:var(--doux)}
 
 <a class="wa-flottant js-admin" href="#" target="_blank" rel="noopener" aria-label="Écrire à l'administrateur sur WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
+<!-- Téléphone : « Télécharger l'application » (ouvre l'écran d'installation de l'appli) et WhatsApp, visibles dès l'arrivée -->
 <div class="barre-mobile" id="barre-mobile">
-  <a class="btn btn-or js-appli" href="#">Ouvrir Révision INFAS <span class="fl">→</span></a>
+  <div class="appuie" aria-hidden="true"><span>Appuie ici pour l'avoir<br>sur ton téléphone</span><svg width="50" height="54" viewBox="0 0 54 58" fill="none" stroke="#FFCB5C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5C36 6 38 26 33 49M20 39l12.5 13L47 41"/></svg></div>
+  <div class="deux">
+    <a class="btn btn-or js-appli js-telecharger" data-via="telecharger" href="#"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg> Télécharger l'application</a>
+    <a class="wa-barre js-admin" href="#" target="_blank" rel="noopener" aria-label="Écrire à l'administrateur sur WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+  </div>
 </div>
 
 <!-- Réglages du site (liens WhatsApp, appli, date du D.E) : voir le fichier config.js -->
@@ -855,7 +877,7 @@ fetch(ADRESSE_APPLI + "version.json", {cache:"no-store"}).then(function(r){ retu
 function lienAppli(via){ return ADRESSE_APPLI + (ADRESSE_APPLI.indexOf("?") < 0 ? "?" : "&") + "src=vitrine&via=" + encodeURIComponent(via); }
 document.querySelectorAll(".js-appli").forEach(function(a){
   var z = a.closest("#barre-mobile, header, section[id], section"), via = a.dataset.via || (z && (z.id || z.className.split(" ")[0])) || "bouton";
-  a.href = lienAppli(via);
+  a.href = lienAppli(via) + (a.classList.contains("js-telecharger") ? "&installer=1" : "");
 });
 document.getElementById("annee").textContent = new Date().getFullYear();
 
@@ -1013,8 +1035,8 @@ var barre = document.getElementById("barre"), bm = document.getElementById("barr
 function surDefilement(){
   var y = window.scrollY;
   barre.classList.toggle("collee", y > 30);
-  var fin = document.body.scrollHeight - window.innerHeight - y < 260;
-  bm.classList.toggle("visible", y > 520 && !fin);
+  bm.classList.add("visible");
+  bm.classList.toggle("lue", y > 260);
 }
 window.addEventListener("scroll", surDefilement, {passive:true}); surDefilement();
 

@@ -43,7 +43,7 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
   envoie l'image et le message WhatsApp (titre en gras, `*…*`) par le partage du téléphone ; sinon WhatsApp avec le texte seul.
   Liens marqués `via=affiches` (page) et `via=partage-affiches` (message). Les listes sont écrites dans la page : à refaire quand des liens changent.
 - **Comptage des arrivées dans l'appli** : tous les liens vers l'appli portent `?src=vitrine&via=…`
-  (`barre`, `haut`, `installer`, `final`, `barre-mobile` via `lienAppli()` dans index.html ; `accueil-j`, `page-j`, `partage-j` dans j.js).
+  (`barre`, `haut`, `installer`, `final`, `telecharger` via `lienAppli()` dans index.html ; `accueil-j`, `page-j`, `partage-j` dans j.js).
   L'appli enregistre un événement « arrivee_vitrine » ; le tableau de bord l'affiche dans la carte « 🌐 Venus de la vitrine ».
 - `robots.txt`, `sitemap.xml` : référencement Google (adresse revisioninfas.org).
 
@@ -70,7 +70,9 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
 13. FAQ (+ données structurées FAQ pour Google).
 14. Devise « En marche vers la maîtrise et l'excellence. » qui s'allume au défilement.
 15. Appel final + bouton « Partager à ma promo » (partage natif ou WhatsApp).
-16. Pied de page, bouton WhatsApp flottant, barre fixe « Ouvrir Révision INFAS » sur mobile.
+16. Pied de page. **Téléphone** : barre fixe `#barre-mobile`, visible dès l'arrivée, « Télécharger l'application » + WhatsApp
+   (flèche et fond foncé seulement en haut de page, classe `lue` ensuite). Le lien porte `installer=1` : l'appli ouvre son écran
+   d'installation (Android : un grand bouton ; iPhone : gestes selon la version). **Ordinateur** : bouton WhatsApp flottant.
 
 ## Choix déjà faits par Daniel (ne pas revenir dessus sans lui demander)
 - Ton : sérieux et institutionnel, avec une touche jeune et motivante.
