@@ -30,7 +30,8 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
   message de partage, jeton de statistiques). Un lien vide masque son bouton.
   Toujours lire les liens depuis ce fichier, ne pas les écrire en dur dans index.html.
 - `mentions.html` : mentions légales et confidentialité (hébergeur indiqué : Vercel).
-- `video/presentation.mp4` : vidéo motion design de 30 s (recompressée en 720p, 1,9 Mo) + `apercu-video.jpg`.
+- `video/presentation.mp4` : vidéo motion design de 30 s (720p, 1,9 Mo), fond blanc, vrais écrans de l'appli du 24/12/2026 + `apercu-video.jpg`.
+  Changer `?v=` dans index.html quand la vidéo change.
 - `img/` : logo, image de partage WhatsApp/Facebook (`apercu-partage.jpg`, 1200×630), capture de correction.
 - **Les J de préparation au D.E** : `j.js` + `j.css` (communs), `j/index.html` (page revisioninfas.org/j/ : onglets IDE-SF / Auxiliaires,
   recherche, une case par matière ; `/j/#aux` ouvre les auxiliaires). Sur l'accueil : bloc `#les-j` sous les chiffres (tuiles par matière →
@@ -77,7 +78,11 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
 ## Choix déjà faits par Daniel (ne pas revenir dessus sans lui demander)
 - Ton : sérieux et institutionnel, avec une touche jeune et motivante.
 - Pas de mention de statut (affiliation à l'INFAS), pas de témoignages pour l'instant.
-- Couleurs : vert foncé + or du logo (`--vert`, `--or` dans le CSS), police Outfit, mode sombre automatique.
+- Couleurs (24/12/2026, version « 3B ») : **vert, blanc, orange**, couleurs unies sans dégradé. Vert `--vert` #007A48, grands blocs `--bloc`,
+  accent orange `--or` #F77F00 (nom gardé), fond blanc `--creme`, pastilles `--menthe` / `--peche` en alternance, texte orange `--orange-tx`.
+  Haut de page : grande vague verte (`.hero::after`, hauteur calculée par `mesurerVague()`). Police Outfit, mode sombre automatique.
+- **Nouvel An** : badge « 2027 Bonne année ! » et confettis du 30/12/2026 au 05/01/2027 inclus (`nouvelAn()`), puis disparition toute seule.
+  Aperçu à tout moment : `?apercu=2027`.
 - Respect de « réduire les animations » du téléphone (tout s'affiche sans effet).
 
 ## Idées non faites

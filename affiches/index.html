@@ -16,12 +16,12 @@
    PICTURE: les affiches de Daniel elles-mêmes
    COLOUR and TYPE: vert foncé et or du logo, Outfit
    LAYOUT: sommaire de matières, puis affiche + liste par matière, une colonne */
-:root{color-scheme:light dark;--bg:light-dark(#F3F7F1,#0B1A10);--card:light-dark(#fff,#13261A);--ink:light-dark(#0D2416,#E9F3EC);--muted:light-dark(#4F6657,#9DB5A5);--vert:#0B6B2E;--vf:#064A1F;--or:#F4C21B;--line:light-dark(#DCE8DF,#24402D)}
+:root{color-scheme:light dark;--bg:light-dark(#F3F7F1,#0B1A10);--card:light-dark(#fff,#13261A);--ink:light-dark(#0D2416,#E9F3EC);--muted:light-dark(#4F6657,#9DB5A5);--vert:#007A48;--vf:#064A1F;--or:#F4C21B;--line:light-dark(#DCE8DF,#24402D)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-header{background:linear-gradient(135deg,var(--vf),var(--vert));color:#fff;padding:24px max(5vw,16px) 18px}
-header h1{margin:0 0 4px;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:900}header h1 b{color:var(--or)}
+header{background:var(--vert);color:#fff;padding:24px max(5vw,16px) 18px}
+header h1{margin:0 0 4px;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:900}header h1 b{color:#FFE08A}
 header p{margin:0 0 12px;opacity:.9}
 .nav{display:flex;flex-wrap:wrap;gap:8px}.nav a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 13px;font-weight:700;font-size:14px}
 .nav a:focus-visible{outline:3px solid var(--or)}
@@ -45,7 +45,7 @@ h2{margin:2px 0 10px;font-size:22px;font-weight:900;color:light-dark(var(--vert)
 .sm{font-size:13px;color:var(--muted);margin:0 0 10px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style></head><body>
-<header><h1>Les J <b>2026</b> · Prépa D.E</h1><p>Une affiche par matière, puis ses liens. « 📤 Partager » envoie l’affiche et la liste ensemble sur WhatsApp. · <a href="../" style="color:#F4C21B;font-weight:700">revisioninfas.org</a></p><nav class="nav" id="nav"></nav></header>
+<header><h1>Les J <b>2026</b> · Prépa D.E</h1><p>Une affiche par matière, puis ses liens. « 📤 Partager » envoie l’affiche et la liste ensemble sur WhatsApp. · <a href="../" style="color:#FFE08A;font-weight:700">revisioninfas.org</a></p><nav class="nav" id="nav"></nav></header>
 <main id="m"></main>
 <div class="all" id="allw"><button class="btn" id="tout">📋 Copier toutes les listes</button></div>
 <div class="toast" id="toast" role="status"></div>

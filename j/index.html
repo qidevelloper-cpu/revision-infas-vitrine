@@ -8,7 +8,7 @@
 <meta name="author" content="Daniel Noufe">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://revisioninfas.org/j/">
-<meta name="theme-color" content="#0B3D2E">
+<meta name="theme-color" content="#007A48">
 <link rel="icon" href="../img/logo.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -23,31 +23,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --vert-nuit:#072A20;
-  --vert:#0B3D2E;
-  --vert-2:#11573F;
-  --turq:#2BB39A;
-  --menthe:#DDF3EC;
-  --or:#F4B63F;
-  --or-fonce:#D99A1E;
+  --vert-nuit:#00452B;
+  --vert:#007A48;
+  --vert-2:#007A48;
+  --turq:#5CC593;
+  --menthe:#E8F5EE;
+  --bloc:#00693E;       /* grands blocs verts (Premium, appel final) */
+  --peche:#FFEBD3;      /* orange très pâle, en alternance avec --menthe */
+  --cle:#007A48;        /* mots importants sur fond clair */
+  --orange-tx:#A84C00;  /* orange lisible en texte sur blanc */
+  --or:#F77F00;          /* accent : orange depuis le 24/12/2026 (vert, blanc, orange) */
+  --or-fonce:#C96400;
   --bleu:#2563EB;
-  --creme:#F6F3EC;
+  --creme:#FFFFFF;
   --carte:#FFFFFF;
-  --encre:#13221D;
-  --doux:#5A6B65;
-  --ligne:#E3DED2;
-  --ombre:0 18px 50px -20px rgba(7,42,32,.35);
+  --encre:#0E2A1C;
+  --doux:#4C6356;
+  --ligne:#DCEBE1;
+  --ombre:0 18px 50px -24px rgba(0,60,34,.45);
   --r:22px;
   --font:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --creme:#0C1513;
-    --carte:#14211D;
+    --creme:#0B1510;
+    --carte:#13211A;
     --encre:#EEF3F1;
     --doux:#A3B3AD;
-    --ligne:#22332E;
-    --menthe:#143A30;
+    --ligne:#22362B;
+    --menthe:#143A29;
+    --peche:#3B2612;
+    --cle:#7BD3A8;
+    --orange-tx:#FFB066;
     --ombre:0 18px 50px -20px rgba(0,0,0,.7);
   }
 }
@@ -65,15 +72,15 @@ h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-
 .centre{text-align:center}.centre .intro{margin-inline:auto}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;border-radius:999px;padding:16px 28px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
-.btn-or{background:linear-gradient(180deg,#FFCB5C,var(--or));color:#2B1B00;box-shadow:0 10px 30px -8px rgba(244,182,63,.75),inset 0 -3px 0 rgba(0,0,0,.12)}
-.btn-or:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(244,182,63,.9),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn-or{background:var(--or);color:#1D1000;box-shadow:0 10px 26px -10px rgba(170,80,0,.7)}
+.btn-or:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(170,80,0,.8)}
 .btn-or:active{transform:translateY(1px)}
 .btn-respire{animation:respire 2.8s ease-in-out infinite}
-@keyframes respire{0%,100%{box-shadow:0 10px 30px -8px rgba(244,182,63,.75),0 0 0 0 rgba(244,182,63,.45),inset 0 -3px 0 rgba(0,0,0,.12)}50%{box-shadow:0 10px 30px -8px rgba(244,182,63,.75),0 0 0 12px rgba(244,182,63,0),inset 0 -3px 0 rgba(0,0,0,.12)}}
+@keyframes respire{0%,100%{box-shadow:0 10px 26px -10px rgba(170,80,0,.7),0 0 0 0 rgba(247,127,0,.45)}50%{box-shadow:0 10px 26px -10px rgba(170,80,0,.7),0 0 0 12px rgba(247,127,0,0)}}
 .btn-clair{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
 .btn-clair:hover{background:rgba(255,255,255,.18)}
 .btn .fl{transition:transform .2s}.btn:hover .fl{transform:translateX(4px)}
-.tete{background:var(--vert);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tete{background:var(--vert);color:#fff;position:sticky;top:0;z-index:50;border-bottom:5px solid var(--or)}
 .tete .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
 .marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:1.05rem}
 .marque img{width:36px;height:36px;border-radius:10px}
