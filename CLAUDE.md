@@ -32,7 +32,7 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
 - `mentions.html` : mentions légales et confidentialité (hébergeur indiqué : Vercel).
 - `video/presentation.mp4` : vidéo motion design de 30 s (720p, 1,9 Mo), fond blanc, vrais écrans verts de l’appli du 24/12/2026 + `apercu-video.jpg`.
   Changer `?v=` dans index.html quand la vidéo change.
-- `img/` : logo, image de partage WhatsApp/Facebook (`apercu-partage.jpg`, 1200×630), capture de correction.
+- `img/` : logo, image de partage WhatsApp/Facebook (`apercu-partage.jpg`, 1200×630, même slogan ; changer `?v=` dans index.html et j/index.html quand elle change), capture de correction.
 - **Les J de préparation au D.E** : `j.js` + `j.css` (communs), `j/index.html` (page revisioninfas.org/j/ : onglets IDE-SF / Auxiliaires,
   recherche, une case par matière ; `/j/#aux` ouvre les auxiliaires). Sur l'accueil : bloc `#les-j` sous les chiffres (tuiles par matière →
   fenêtre qui monte du bas avec les J), lien « 🎯 Les J » dans la barre du haut, question dans la FAQ. Chaque J : titre en majuscules,
@@ -50,7 +50,7 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
 
 ## Structure de la page (de haut en bas)
 1. Barre du haut + barre de progression de lecture.
-2. **En-tête animé** : signature, titre « Tu vas l'avoir, ton D.E 💪 » (monte ligne par ligne), texte qui se déroule
+2. **En-tête animé** : signature, slogan en majuscules « Avec l'application Révision INFAS, révise en tout temps, en tout lieu » (choix de Daniel, 29/12/2026 ; monte ligne par ligne, « temps » et « lieu » soulignés d'un trait orange), texte qui se déroule
    mot par mot avec mots-clés en doré, ligne tapée « Aujourd'hui, je révise … » (matières en boucle),
    boutons, bloc **« Choisis ton parcours »** (IDE / SF + L1 / L2 / L3 → nombre de cours et de questions,
    données tirées du catalogue de l'appli dans la variable `COURS`), confiance. Pas de date du D.E ni de compte à rebours (retirés, choix de Daniel, 24/12/2026).

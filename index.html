@@ -16,10 +16,10 @@
 <!-- Aperçu au partage (WhatsApp, Facebook…) — remplacer l'adresse si la vitrine est publiée ailleurs -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Révision INFAS — Tu vas l'avoir, ton D.E 💪">
+<meta property="og:title" content="Révision INFAS — Révise en tout temps, en tout lieu">
 <meta property="og:description" content="23 000+ questions corrigées et expliquées, résumés, flashcards et programme de révision. IDE · SF · IADE, de la L1 à la L3.">
 <meta property="og:url" content="https://revisioninfas.org/">
-<meta property="og:image" content="https://revisioninfas.org/img/apercu-partage.jpg">
+<meta property="og:image" content="https://revisioninfas.org/img/apercu-partage.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -384,6 +384,16 @@ footer a{color:var(--doux)}
 .hero h1 .ligne{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 .hero h1 .ligne>span{display:inline-block;transform:translateY(110%);animation:monte .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes monte{to{transform:none}}
+/* slogan en majuscules : tailles en vw pour tenir sur une ligne dès 320 px ; marge haute pour l'accent de « RÉVISE », basse pour le trait */
+.hero h1.slogan{font-size:min(10.7vw,4.05rem);line-height:1;letter-spacing:-.025em;word-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hero h1.slogan .ligne{padding:.16em .04em .24em;margin:-.16em -.04em -.17em}
+.hero h1.slogan .avec{font-size:min(4.4vw,1.55rem);font-weight:800;letter-spacing:0;word-spacing:0;padding-bottom:.1em;margin-bottom:.95em;color:#FFC27A}
+.hero h1.slogan .grand{font-size:1.72em;line-height:.9;padding-top:.3em;margin-top:-.3em;margin-bottom:-.2em}
+.trait{position:relative;display:inline-block}
+.trait svg{position:absolute;left:-2%;bottom:-.17em;width:104%;height:.2em;overflow:visible}
+.trait path{fill:none;stroke:var(--or);stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:tracer .5s ease-out forwards;animation-delay:var(--t,1s)}
+@keyframes tracer{to{stroke-dashoffset:0}}
+@media (min-width:900px){.hero h1.slogan{font-size:min(5.2vw,4.05rem)}.hero h1.slogan .avec{font-size:min(2.25vw,1.55rem)}}
 .sous .w{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(10px);animation:motApparait .55s ease forwards;animation-delay:calc(var(--d0,.8s) + var(--i) * 55ms)}
 .sous .w.fort{color:#FFC27A;font-weight:600}
 @keyframes motApparait{to{opacity:1;filter:none;transform:none}}
@@ -395,6 +405,7 @@ footer a{color:var(--doux)}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){
   .ent,.ent-droite,.sous .w,.puce.ent-pop,.hero h1 .ligne>span{opacity:1!important;transform:none!important;filter:none!important}
+  .trait path{animation:none;stroke-dashoffset:0}
 }
 
 /* ---------- Vidéo dans l'en-tête ---------- */
@@ -480,7 +491,7 @@ footer a{color:var(--doux)}
     <div>
       <div class="an-neuf ent" id="an-neuf" style="--d:0s" hidden><b>2027</b> Bonne année !</div>
       <div class="signature ent" style="--d:.1s">Créé par <b>Daniel Noufe</b> · INFAS</div>
-      <h1><span class="ligne"><span style="--d:.3s">Tu vas l'avoir,</span></span><span class="ligne"><span class="or" style="--d:.5s">ton D.E&nbsp;💪</span></span></h1>
+      <h1 class="slogan"><span class="ligne avec"><span style="--d:.2s">Avec l'application Révision INFAS, </span></span><span class="ligne grand"><span style="--d:.35s">révise </span></span><span class="ligne"><span style="--d:.5s">en tout <span class="trait" style="--t:1.3s">temps<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9C50 3 130 2 197 7"/></svg></span> </span></span><span class="ligne"><span style="--d:.65s">en tout <span class="trait" style="--t:1.7s">lieu<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9C50 3 130 2 197 7"/></svg></span></span></span></h1>
       <p class="sous" id="sous-titre">L'appli de révision des étudiants infirmiers et sages-femmes de l'INFAS : des milliers de questions corrigées et expliquées, des résumés, des flashcards et un programme qui t'accompagne jusqu'à l'examen.</p>
       <p class="tape ent" style="--d:1s" aria-hidden="true">📚 Aujourd'hui, je révise <b id="tape-mot"></b><span class="caret"></span></p>
       <div class="actions ent" style="--d:1.3s">
@@ -1073,6 +1084,19 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesurerVag
     h += '<i class="' + (i % 3 ? "" : "rond") + '" style="left:' + x + '%;top:' + y + '%;background:' + couleurs[i % 4] + ';--a:' + (i * 41 % 180) + 'deg;animation-delay:-' + (i % 9) * 0.6 + 's"></i>';
   }
   c.innerHTML = h; c.hidden = false; document.getElementById("an-neuf").hidden = false; mesurerVague();
+  /* cache les confettis qui passent sur le slogan (il occupe toute la largeur sur téléphone) */
+  function degager(){
+    var lignes = [].map.call(document.querySelectorAll(".slogan .ligne"), function (l) { return l.getBoundingClientRect(); }),
+        textes = [].map.call(document.querySelectorAll(".slogan .ligne>span"), function (t) { return t.getBoundingClientRect(); });
+    [].forEach.call(c.children, function (i) {
+      var b = i.getBoundingClientRect();
+      i.style.visibility = lignes.some(function (l, k) {
+        return b.bottom > l.top - 10 && b.top < l.bottom + 10 && b.right > textes[k].left - 10 && b.left < textes[k].right + 10;
+      }) ? "hidden" : "";
+    });
+  }
+  degager(); window.addEventListener("resize", degager); window.addEventListener("load", degager);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(degager);
 })();
 
 /* Barre du haut + barre fixe mobile */
