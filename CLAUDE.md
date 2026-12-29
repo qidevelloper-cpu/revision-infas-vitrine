@@ -46,6 +46,8 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
 - **Comptage des arrivées dans l'appli** : tous les liens vers l'appli portent `?src=vitrine&via=…`
   (`barre`, `haut`, `installer`, `final`, `telecharger` via `lienAppli()` dans index.html ; `accueil-j`, `page-j`, `partage-j` dans j.js).
   L'appli enregistre un événement « arrivee_vitrine » ; le tableau de bord l'affiche dans la carte « 🌐 Venus de la vitrine ».
+- `vercel.json` : en-têtes de sécurité (Vercel seulement). Un nouveau site externe (script, image, police, données) doit être ajouté
+  à `Content-Security-Policy`, sinon le navigateur le bloque.
 - `robots.txt`, `sitemap.xml` : référencement Google (adresse revisioninfas.org).
 
 ## Structure de la page (de haut en bas)
