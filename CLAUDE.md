@@ -60,6 +60,7 @@ Les étudiants arrivent sur la vitrine, puis le bouton « Ouvrir Révision INFAS
    bouton « Activer le son », pause automatique hors écran. Pas d'effet de parallaxe sur la vidéo
    (il faisait passer la vidéo par-dessus le texte sur mobile).
 3. Chiffres (23 000+ questions, 440+ sujets, 25 cours, L1→L3).
+3 bis. **Atlas 3D** (`#atlas`, ajouté le 31/12/2026, choix de Daniel) : capture de l'accueil de l'atlas dans un téléphone (`img/atlas-ecran.webp`) + image des trois scènes (`img/atlas-3d.webp`), « ✨ NOUVEAU » (« OUVERT À TOUS » retiré le 01/01/2027, paiement activé), 4 cases, bouton « Ouvrir l'Atlas 3D » (`via=atlas`).
 4. Atouts (6 cartes).
 5. Correction expliquée (téléphone qui défile tout seul) + encadré « Des contenus vérifiés ».
 6. Matières (filières + deux rubans qui défilent).

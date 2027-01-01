@@ -256,7 +256,7 @@ h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.12;font-weight:800;letter-
 footer{border-top:1px solid var(--ligne);padding:34px 0 120px;text-align:center;color:var(--doux)}
 footer .sig{font-size:1.15rem;font-weight:800;color:var(--encre);margin-bottom:8px}
 footer .sig b{color:var(--cle)}
-footer a{color:var(--doux)}
+footer a{color:var(--doux);display:inline-flex;align-items:center;min-height:44px}   /* liens du bas faciles à toucher (audit 40) */
 
 /* ---------- Barre fixe mobile ---------- */
 .barre-mobile{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:0 12px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s;pointer-events:none}
@@ -470,6 +470,23 @@ footer a{color:var(--doux)}
   #installer .js-telecharger{padding:16px 18px;gap:8px;font-size:min(1.05rem,4.3vw)}
   .hero .actions .btn-or{background:var(--carte);color:var(--cle);border:2px solid var(--cle);box-shadow:none;animation:none}
 }
+
+/* ===== Atlas 3D (nouveau) ===== */
+#atlas{padding:56px 0;background:var(--peche)}
+@media (prefers-color-scheme:dark){#atlas{background:#2a1c0e}}
+.atl-g{display:grid;gap:28px;align-items:center}
+@media (min-width:900px){.atl-g{grid-template-columns:1fr 1.1fr;gap:48px}}
+.atl-vis{position:relative;max-width:340px;margin:0 auto}
+.atl-tel{display:block;width:100%;height:auto;aspect-ratio:390/557;object-fit:cover;border-radius:30px;border:8px solid #13261c;box-shadow:0 18px 40px #0003}
+.atl-ban{position:absolute;left:-18px;bottom:-22px;border-radius:18px;box-shadow:0 10px 26px #0004;width:calc(100% + 36px);height:auto}
+@media (max-width:899px){.atl-vis{max-width:250px;margin-bottom:34px}}
+.atl-neuf{display:inline-block;background:#C8102E;color:#fff;font-weight:800;font-size:.85rem;padding:6px 14px;border-radius:999px;letter-spacing:.04em}
+#atlas h2{margin:12px 0 8px}
+.atl-pts{list-style:none;padding:0;margin:18px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atl-pts li{background:var(--creme,#fff);border-radius:16px;padding:12px;font-weight:700;font-size:.98rem;display:flex;gap:8px;align-items:center;min-height:44px}
+@media (prefers-color-scheme:dark){.atl-pts li{background:#1d2a23}}
+.atl-pts li span{font-size:1.4rem}
+.atl-plus{font-size:.95rem;margin:0 0 18px;opacity:.85}
 </style>
 <link rel="stylesheet" href="j.css">
 </head>
@@ -551,6 +568,26 @@ footer a{color:var(--doux)}
 </section>
 
 <!-- ============ LES J DE PRÉPARATION AU D.E (j.js : données liens-j.json de l'appli) ============ -->
+<!-- ============ ATLAS 3D ============ -->
+<section id="atlas">
+  <div class="wrap atl-g">
+    <div class="atl-vis apparait"><img class="atl-tel" src="img/atlas-ecran.webp" alt="L'accueil de l'Atlas 3D dans l'appli" width="390" height="557" loading="lazy"><img class="atl-ban" src="img/atlas-3d.webp" alt="" width="720" height="240" loading="lazy"></div>
+    <div class="apparait">
+      <span class="atl-neuf">✨ NOUVEAU</span>
+      <h2>L'Atlas 3D du corps humain</h2>
+      <p class="intro">Fini d'imaginer les organes en lisant ton cours : <b>vois-les en 3D</b>. Tourne, zoome, soigne un patient et trouve sa maladie. Tu <b>comprends</b> au lieu d'apprendre par cœur.</p>
+      <ul class="atl-pts">
+        <li><span>🦴</span>Anatomie en 3D</li>
+        <li><span>🩺</span>Maladies en 3D</li>
+        <li><span>💉</span>Soins infirmiers en 3D</li>
+        <li><span>🔪</span>Chirurgie et peau</li>
+      </ul>
+      <p class="atl-plus">⏳ La première ouverture prend un peu de temps, ensuite l'atlas marche même sans internet.</p>
+      <a class="btn btn-or btn-respire js-appli" data-via="atlas" href="#">Ouvrir l'Atlas 3D <span class="fl">→</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="j-bloc" id="les-j">
   <div class="wrap">
     <div class="centre apparait">
